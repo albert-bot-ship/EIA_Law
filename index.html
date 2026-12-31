@@ -1587,7 +1587,7 @@ function findXrefs(line, law) {
   const out = []; let prevEnd = -1, prevLaw = null, m;
   RE_XREF.lastIndex = 0;
   while ((m = RE_XREF.exec(line))) {
-    const before = line.slice(Math.max(0, m.index - 30), m.index).replace(/\s/g, '');
+    const before = line.slice(Math.max(0, m.index - 30), m.index).replace(/\s/g, '').replace(/[（(]以下簡稱[^）)]*[）)]$/, '');
     const between = prevEnd >= 0 ? line.slice(prevEnd, m.index) : null;
     let target;
     const named = before.match(/([^，。、；：（）及或與依]*?(?:法|條例|細則|標準|準則|辦法|規則))$/);
