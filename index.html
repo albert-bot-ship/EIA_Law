@@ -87,7 +87,7 @@
       flex-direction: column;
       gap: 4px;
     }
-    .srp-article-hit:hover { background: rgba(28,105,212,0.12); }
+    .srp-article-hit:hover { background: rgba(0,255,240,0.12); }
     .srp-art-num {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -100,8 +100,8 @@
       /* 移除 line-clamp，改為完整顯示，依靠容器滾動 */
     }
     .srp-art-snippet mark {
-      background: rgba(255,210,0,0.25);
-      color: #FFD600;
+      background: rgba(252,238,10,0.22);
+      color: var(--mark-tx);
       border-radius: 2px;
       padding: 0 2px;
       font-style: normal;
@@ -116,22 +116,22 @@
 
     /* ── Keyword highlight in modal ── */
     .article-content mark {
-      background: rgba(255,210,0,0.22);
-      color: #FFD600;
+      background: rgba(252,238,10,0.22);
+      color: var(--mark-tx);
       border-radius: 2px;
       padding: 0 2px;
     }
     .article-block.highlighted {
       border-color: var(--m-blue);
-      background: rgba(28,105,212,0.08);
-      box-shadow: 0 0 0 2px rgba(28,105,212,0.2);
+      background: rgba(0,255,240,0.08);
+      box-shadow: 0 0 0 2px rgba(0,255,240,0.2);
     }
 
     /* ── Jump anchor pulse animation ── */
     @keyframes pulse-border {
-      0%   { box-shadow: 0 0 0 0   rgba(28,105,212,0.7); }
-      50%  { box-shadow: 0 0 0 8px rgba(28,105,212,0); }
-      100% { box-shadow: 0 0 0 0   rgba(28,105,212,0); }
+      0%   { box-shadow: 0 0 0 0   rgba(0,255,240,0.7); }
+      50%  { box-shadow: 0 0 0 8px rgba(0,255,240,0); }
+      100% { box-shadow: 0 0 0 0   rgba(0,255,240,0); }
     }
     .article-block.jump-target {
       animation: pulse-border 0.9s ease 2;
@@ -207,12 +207,12 @@
       flex-shrink: 0;
     }
     .ch-pill:hover  { background: var(--m-surface); color: var(--m-white); border-color: var(--m-border); }
-    .ch-pill.active { background: rgba(28,105,212,0.15); border-color: var(--m-blue); color: var(--m-blue-lt); }
+    .ch-pill.active { background: rgba(0,255,240,0.15); border-color: var(--m-blue); color: var(--m-blue-lt); }
 
     /* ── Search mode banner in content area ── */
     .search-mode-banner {
-      background: rgba(28,105,212,0.08);
-      border: 1px solid rgba(28,105,212,0.25);
+      background: rgba(0,255,240,0.08);
+      border: 1px solid rgba(0,255,240,0.25);
       border-radius: var(--radius);
       padding: 10px 16px;
       margin-bottom: 14px;
@@ -241,8 +241,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(28,105,212,0.15);
-      border: 1px solid rgba(28,105,212,0.4);
+      background: rgba(0,255,240,0.15);
+      border: 1px solid rgba(0,255,240,0.4);
       color: var(--m-blue-lt);
       font-size: 10px;
       font-family: var(--font-mono);
@@ -259,7 +259,7 @@
   <div class="m-stripe"></div>
   <div class="header-inner">
     <a href="index.html" class="logo">
-      <div class="logo-badge">M</div>
+      <div class="logo-badge">環</div>
       <div class="logo-text">
         <span class="logo-title">環評法律資料庫</span>
         <span class="logo-sub">EIA Legal Database</span>
@@ -296,7 +296,15 @@
             <span class="tmi-icon">🌙</span>
             <div class="tmi-info">
               <div class="tmi-label">深色模式</div>
-              <div class="tmi-sub">BMW M Power 風格</div>
+              <div class="tmi-sub">賽博龐克霓虹</div>
+            </div>
+            <span class="tmi-check">✓</span>
+          </div>
+          <div class="theme-menu-item" id="tmi-motion" role="switch" onclick="toggleMotion()">
+            <span class="tmi-icon">⏸</span>
+            <div class="tmi-info">
+              <div class="tmi-label">減少動畫</div>
+              <div class="tmi-sub">關閉抖動與閃爍</div>
             </div>
             <span class="tmi-check">✓</span>
           </div>
@@ -322,7 +330,7 @@
 <section class="hero">
   <div class="hero-inner">
     <p class="hero-eyebrow">// Environmental Impact Assessment</p>
-    <h1 class="hero-title">台灣環評<span>相關法規</span>查詢系統</h1>
+    <h1 class="hero-title glitch">台灣環評<span>相關法規</span>查詢系統</h1>
     <p class="hero-desc">完整彙整環境影響評估法及相關子法、環境影響評估法施行細則、污染防治法規</p>
 
     <div class="search-bar">
@@ -344,7 +352,7 @@
         </div>
       </div>
       <button class="search-btn" onclick="doSearch()">🔍 搜尋</button>
-      <button class="search-btn" style="background:var(--m-surface);border:1px solid var(--m-border);color:var(--m-grey);" onclick="clearSearch()" title="清除搜尋">✕</button>
+      <button class="search-btn ghost" onclick="clearSearch()" title="清除搜尋">✕</button>
     </div>
 
     <div class="stats-bar">
@@ -379,6 +387,7 @@
   </aside>
 
   <main class="content-area">
+    <div id="sourceNote" class="source-note" style="display:none;"></div>
     <div id="searchBanner" style="display:none;"></div>
     <div class="toolbar">
       <span class="toolbar-left">
@@ -485,15 +494,68 @@
   <div class="drawer-list" id="drawerList"></div>
 </div>
 
+<div class="toast" id="toast" role="status"><span class="toast-icon" id="toastIcon"></span><span id="toastMsg"></span></div>
+
 <!-- ══ FOOTER ══ -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-logo">環評法律資料庫 // EIA Legal Database</div>
-    <div class="footer-copy">資料僅供參考，法律效力以官方公告為準 · Built with M Power</div>
+    <div class="footer-copy">資料僅供參考，法律效力以官方公告為準</div>
   </div>
 </footer>
 
 <script>
+// ══════════════════════════════
+// 資料來源：laws.json 為準；本機草稿只在尚未發布時使用
+// ══════════════════════════════
+async function loadSources() {
+  let server = null, draft = null;
+  try {
+    const res = await fetch('laws.json', { cache: 'no-cache' });
+    if (res.ok) server = await res.json();
+  } catch (_) {}
+  try { draft = JSON.parse(localStorage.getItem('eia-draft') || 'null'); } catch (_) {}
+  if (!draft?.db?.laws) draft = null;
+  if (!server) {
+    if (draft) return { db: draft.db, from: 'draft', draft };
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem('eia-db') || 'null'); } catch (_) {}
+    return { db: old?.laws ? old : { categories: [], laws: [] }, from: old?.laws ? 'legacy' : 'none', draft: null };
+  }
+  const sv = server.version || 0;
+  if (draft) {
+    const published = (draft.db.version || 0) === sv;
+    if (published && !draft.edited) return { db: server, from: 'server', draft: null, base: sv };
+    if (published || draft.base === sv) return { db: draft.db, from: 'draft', draft, base: sv };
+    return { db: server, from: 'server', draft, stale: true, base: sv };
+  }
+  return { db: server, from: 'server', draft: null, base: sv };
+}
+
+// ── 民國／西元日期 → 可比較的數字（1141128）──
+function rocKey(s) {
+  const m = String(s || '').match(/(\d{2,4})\s*[年\/\-.]\s*(\d{1,2})\s*[月\/\-.]\s*(\d{1,2})/);
+  if (!m) return 0;
+  let y = +m[1]; if (y > 1911) y -= 1911;
+  return y * 10000 + +m[2] * 100 + +m[3];
+}
+
+// ══════════════════════════════
+// 減少動畫設定
+// ══════════════════════════════
+function applyMotion() {
+  const off = localStorage.getItem('eia-reduce-motion') === '1';
+  document.documentElement.toggleAttribute('data-reduce-motion', off);
+  const el = document.getElementById('tmi-motion');
+  if (el) { el.classList.toggle('active', off); el.setAttribute('aria-checked', off); }
+}
+function toggleMotion() {
+  const off = localStorage.getItem('eia-reduce-motion') === '1';
+  localStorage.setItem('eia-reduce-motion', off ? '0' : '1');
+  applyMotion();
+}
+applyMotion();
+
 // ══════════════════════════════
 // THEME & SUN (台中日照)
 // ══════════════════════════════
@@ -647,19 +709,18 @@ let currentLaw   = null; // law currently open in modal
 // LOAD DATA
 // ══════════════════════════════
 async function loadData() {
-  try {
-    const res = await fetch('laws.json');
-    if (res.ok) DB = await res.json();
-  } catch (_) {}
-  try {
-    const saved = localStorage.getItem('eia-db');
-    if (saved) {
-      const p = JSON.parse(saved);
-      if (p?.laws?.length || p?.categories?.length) DB = p;
-    }
-  } catch (_) {}
+  const src = await loadSources();
+  DB = src.db;
+  const note = document.getElementById('sourceNote');
+  if (src.from === 'draft' || src.from === 'legacy') {
+    note.innerHTML = '⚠ 目前顯示的是這個瀏覽器裡尚未發布的草稿，其他人看不到。<a href="admin.html">到後台發布 ›</a>';
+    note.style.display = 'block';
+  } else if (src.from === 'none') {
+    note.textContent = '⚠ 無法讀取 laws.json。請確認檔案與網頁放在同一個資料夾，並透過網站網址開啟。';
+    note.style.display = 'block';
+  }
 
-  // 補上 localStorage 中可能缺少的新類別
+  // 補上資料中可能缺少的新類別
   const DEFAULT_CATS = [
     { id:'eia-main',        name:'環境影響評估法',                           icon:'⚖️',  color:'blue'   },
     { id:'eia-enforcement', name:'環境影響評估法施行細則',                    icon:'📋',  color:'red'    },
@@ -751,15 +812,9 @@ function renderLaws() {
     const matchCat = currentCategory === 'all' || l.category === currentCategory;
     if (!q) return matchCat;
     const matchSearch =
-      l.title.toLowerCase().includes(q) ||
-      (l.summary||'').toLowerCase().includes(q) ||
-      l.chapters?.some(ch =>
-        ch.title?.toLowerCase().includes(q) ||
-        ch.articles?.some(a =>
-          a.number?.toLowerCase().includes(q) ||
-          a.content?.toLowerCase().includes(q)
-        )
-      );
+      matches(l.title, q) || matches(l.summary, q) ||
+      l.chapters?.some(ch => matches(ch.title, q) ||
+        ch.articles?.some(a => matches(a.number, q) || matches(a.content, q)));
     return matchCat && matchSearch;
   });
 
@@ -799,7 +854,7 @@ function renderLaws() {
     if (q) {
       law.chapters?.forEach(ch =>
         ch.articles?.forEach(a => {
-          if (a.content?.toLowerCase().includes(q) || a.number?.toLowerCase().includes(q))
+          if (matches(a.content, q) || matches(a.number, q))
             hitCount++;
         })
       );
@@ -852,13 +907,15 @@ function buildSrp() {
 
   if (!q || q.length < 1) { closeSrp(); return; }
 
-  // 動態定位：對齊搜尋框下方
-  const inputEl = document.getElementById('searchInput');
-  const rect = inputEl.getBoundingClientRect();
-  panel.style.top  = (rect.bottom + 8) + 'px';
-  panel.style.left = rect.left + 'px';
+  // 動態定位：對齊搜尋框下方，手機不超出螢幕
+  const rect = document.getElementById('searchInput').getBoundingClientRect();
+  const vw = document.documentElement.clientWidth, gap = 12;
+  const width = Math.min(Math.max(rect.width + 80, 480), vw - gap * 2);
+  panel.style.top   = (rect.bottom + 8) + 'px';
+  panel.style.left  = Math.max(gap, Math.min(rect.left, vw - gap - width)) + 'px';
   panel.style.transform = 'none';
-  panel.style.width = Math.max(rect.width + 80, 480) + 'px';
+  panel.style.width = width + 'px';
+  panel.style.maxHeight = Math.max(220, window.innerHeight - rect.bottom - 24) + 'px';
 
   // Collect article-level hits across all laws
   const hits = [];
@@ -866,8 +923,7 @@ function buildSrp() {
     const cat = DB.categories.find(c => c.id === law.category);
     (law.chapters || []).forEach(ch => {
       (ch.articles || []).forEach(art => {
-        const haystack = (art.number + ' ' + art.content).toLowerCase();
-        if (haystack.includes(q) || law.title.toLowerCase().includes(q)) {
+        if (matches(art.number, q) || matches(art.content, q) || matches(law.title, q)) {
           hits.push({ law, cat, ch, art });
         }
       });
@@ -932,22 +988,11 @@ function closeSrp() {
 
 // ── Make highlighted snippet ──
 function makeSnippet(text, q, maxLen) {
-  const lower = (text||'').toLowerCase();
-  const idx   = lower.indexOf(q.toLowerCase());
-  if (idx < 0) return esc(text.slice(0, maxLen)) + (text.length > maxLen ? '…' : '');
-  const start  = Math.max(0, idx - 20);
-  const end    = Math.min(text.length, idx + q.length + 60);
-  const prefix = start > 0 ? '…' : '';
-  const suffix = end < text.length ? '…' : '';
-  const chunk  = text.slice(start, end);
-  return prefix + highlightKeyword(esc(chunk), esc(q)) + suffix;
-}
-
-function highlightKeyword(html, q) {
-  if (!q) return html;
-  // Case-insensitive replace (on escaped text)
-  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
-  return html.replace(re, '<mark>$1</mark>');
+  const t = String(text || '').replace(/[─│┌┐└┘├┤┬┴┼]/g, ' ').replace(/\s+/g, ' ').trim();
+  const m = keywordRe(q).exec(t);
+  if (!m) return esc(t.slice(0, maxLen)) + (t.length > maxLen ? '…' : '');
+  const start = Math.max(0, m.index - 20), end = Math.min(t.length, m.index + m[0].length + 60);
+  return (start > 0 ? '…' : '') + renderLine(t.slice(start, end), null, { q, links: false }) + (end < t.length ? '…' : '');
 }
 
 // ══════════════════════════════
@@ -975,15 +1020,15 @@ document.addEventListener('click', e => {
 // ══════════════════════════════
 // 螢光筆標記
 // ══════════════════════════════
-let currentHlColor = null; // null = erase mode
+let currentHlColor; // undefined = 未選工具；null = 清除模式
 
 const HL_COLORS = ['hl-yellow','hl-red','hl-blue','hl-green'];
 
 function setHlColor(color, btn) {
-  currentHlColor = color;
-  // 更新按鈕 active 狀態
-  document.querySelectorAll('.hl-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  // 再按一次同一個工具 → 取消選取
+  currentHlColor = (btn && btn.classList.contains('active')) ? undefined : color;
+  document.querySelectorAll('.hl-btn').forEach(b => b.classList.toggle('active', b === btn && currentHlColor !== undefined));
+  document.getElementById('modalBody').classList.toggle('hl-mode', currentHlColor !== undefined);
 }
 
 function getHlKey(lawId, artNum) {
@@ -1015,16 +1060,14 @@ function applyAllHighlights(law) {
     applyHlToBlock(el, color);
     // 點擊條文 → 套用/清除螢光筆
     el.onclick = (e) => {
-      if (e.target.classList.contains('art-xref')) return; // 不干擾交叉引用
-      if (currentHlColor === undefined) return;
-      const newColor = el.classList.contains(currentHlColor) && currentHlColor
+      if (e.target.closest('.art-xref')) return; // 不干擾交叉引用
+      if (currentHlColor === undefined) return; // 沒選工具時點擊不做任何事
+      const newColor = currentHlColor && el.classList.contains(currentHlColor)
         ? null  // 再點一次同色 → 清除
         : currentHlColor;
       applyHlToBlock(el, newColor);
       saveHl(law.id, artNum, newColor);
     };
-    el.style.cursor = 'pointer';
-    el.title = '點擊套用/清除螢光筆';
   });
 }
 
@@ -1080,7 +1123,7 @@ function printLaw() {
       bodyHtml += `
         <div class="article" style="${hlStyle}">
           <div class="art-num">${esc(art.number)}</div>
-          <div class="art-content">${esc(art.content).replace(/\n/g,'<br>')}</div>
+          <div class="art-content">${renderContent(art.content, law, { links: false })}</div>
         </div>`;
     });
   });
@@ -1161,6 +1204,10 @@ function printLaw() {
       color: #111;
       word-break: break-word;
     }
+    .lv1{padding-left:2em;text-indent:-2em} .lv2{padding-left:4.5em;text-indent:-2.5em}
+    .lv3{padding-left:5.5em;text-indent:-1em} .lv4{padding-left:7em;text-indent:-1.5em}
+    .formula{margin:4pt 0;font-family:Consolas,monospace;font-size:9pt}
+    table{border-collapse:collapse;margin:5pt 0;font-size:9pt} th,td{border:.6pt solid #888;padding:2pt 7pt;text-align:center} th{background:#f1f3f7}
     .footer {
       font-size: 8pt;
       color: #999;
@@ -1213,38 +1260,17 @@ function printLaw() {
 // 關鍵數字標記
 // ══════════════════════════════
 let numHighlightOn = false;
-const NUM_RE = /(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)\s*(mg\/[Lm]³?|μg\/m³|ng\/m³|ppm|ppb|NTU|CFU\/mL|MPN\/100mL|分貝|dB\(A\)|dBA|dB|公尺|公里|公頃|平方公尺|立方公尺|m³|m²|km|ha|噸\/日|噸|公噸|kg\/hr|g\/m²|mg\/kg|°C|度C|度|%|公升|L\/s|m\/s|m³\/s|m³\/hr|萬噸|萬立方公尺|公釐|mm|cm|μm)/g;
-
 function toggleNumHighlight() {
   numHighlightOn = !numHighlightOn;
   document.getElementById('numToggleBtn').classList.toggle('active', numHighlightOn);
   reRenderArticleContent();
 }
 
-function linkifyNums(html) {
-  return html.replace(NUM_RE, (match, num, unit) =>
-    `<span class="num-tag" title="管制數值：${num} ${unit}">${num}&nbsp;${unit}</span>`
-  );
-}
-
 function reRenderArticleContent() {
   if (!currentLaw) return;
-  const q = document.getElementById('modalSearchInput').value.trim().toLowerCase();
-  document.querySelectorAll('#modalBody .article-block').forEach(el => {
-    const artNum = el.dataset.artNum || '';
-    let rawContent = '';
-    for (const ch of currentLaw.chapters || []) {
-      const art = ch.articles?.find(a =>
-        a.number === artNum || a.number.replace(/\s/g,'') === artNum.replace(/\s/g,''));
-      if (art) { rawContent = art.content; break; }
-    }
-    if (!rawContent) return;
-    let html = q ? highlightKeyword(escNl(rawContent), q) : escNl(rawContent);
-    html = linkifyXrefs(html, currentLaw);
-    if (numHighlightOn) html = linkifyNums(html);
-    const contentEl = el.querySelector('.article-content');
-    if (contentEl) contentEl.innerHTML = html;
-  });
+  const body = document.getElementById('modalBody'), top = body.scrollTop;
+  renderModalBody(document.getElementById('modalSearchInput').value.trim());
+  body.scrollTop = top;
 }
 
 // ══════════════════════════════
@@ -1301,11 +1327,15 @@ function renderModalAttachments(law) {
         <span class="chip-meta">${formatSize(meta.size)}</span>
       </div>
       <span class="chip-action">${canPreview ? '👁 預覽' : '⬇ 下載'}</span>`;
-    if (data) {
+    if (meta.url) {
+      chip.querySelector('.chip-action').textContent = '🔗 開啟';
+      if (!meta.size) chip.querySelector('.chip-meta').textContent = '連結';
+      chip.onclick = () => window.open(meta.url, '_blank', 'noopener');
+    } else if (data) {
       chip.onclick = () => canPreview ? openPreview(meta.name, meta.type, data) : downloadFile(meta.name, data);
     } else {
       chip.style.opacity = '0.4'; chip.style.cursor = 'default';
-      chip.querySelector('.chip-action').textContent = '⚠ 遺失';
+      chip.querySelector('.chip-action').textContent = '⚠ 僅存於上傳的裝置';
     }
     grid.appendChild(chip);
   });
@@ -1371,37 +1401,9 @@ function openModal(law, highlightQ, jumpToArtNum) {
 
   // ── Body ──
   const body = document.getElementById('modalBody');
-  let html = '';
-  if (law.summary) html += `<div class="law-summary-box">📋 ${esc(law.summary)}</div>`;
-
-  (law.chapters||[]).forEach((ch, ci) => {
-    html += `<div class="chapter-block" id="modal-ch-${ci}">`;
-    html += `<div class="chapter-title">${esc(ch.title)}</div>`;
-    (ch.articles||[]).forEach((art, ai) => {
-      const artId = `modal-art-${ci}-${ai}`;
-      const contentHtml = q
-        ? linkifyXrefs(highlightKeyword(escNl(art.content), q), law)
-        : linkifyXrefs(escNl(art.content), law);
-      const isHit = q && (
-        (art.content||'').toLowerCase().includes(q.toLowerCase()) ||
-        (art.number||'').toLowerCase().includes(q.toLowerCase())
-      );
-      html += `
-        <div class="article-block${isHit?' highlighted':''}" id="${artId}" data-art-num="${esc(art.number)}">
-          <div class="article-number">${esc(art.number)}</div>
-          <div class="article-content">${contentHtml}</div>
-        </div>`;
-    });
-    html += `</div>`;
-  });
-
-  if (!html) html = '<div class="empty-state"><div class="empty-icon">📂</div><div class="empty-title">尚無條文內容</div></div>';
-  body.innerHTML = html;
-
-  // ── Pre-fill modal search if we have a query ──
-  const msi = document.getElementById('modalSearchInput');
-  if (q) { msi.value = q; modalSearch(); }
-  else   { msi.value = ''; clearModalSearch(); }
+  document.getElementById('modalSearchInput').value = q;
+  renderModalBody(q);
+  body.scrollTop = 0;
 
   document.getElementById('modalBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1413,33 +1415,13 @@ function openModal(law, highlightQ, jumpToArtNum) {
   renderTimeline(law);
 
   // ── 螢光筆 & 字型大小 ──
-  requestAnimationFrame(() => {
-    applyAllHighlights(law);
-    applyFontSize();
-    currentHlColor = null;
-    document.querySelectorAll('.hl-btn').forEach(b => b.classList.remove('active'));
-    const label = document.getElementById('fontSizeLabel');
-    if (label) label.textContent = FONT_LABELS[fontSizeIdx];
-    // 數字標記：若已開啟則套用
-    if (numHighlightOn) reRenderArticleContent();
-  });
+  setHlColor(undefined, null);
 
   // ── Jump to specific article ──
   if (jumpToArtNum) {
-    requestAnimationFrame(() => {
-      const el = body.querySelector(`[data-art-num="${CSS.escape(jumpToArtNum)}"]`);
-      if (el) {
-        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        el.classList.add('jump-target');
-        setTimeout(() => el.classList.remove('jump-target'), 2000);
-      }
-    });
+    requestAnimationFrame(() => flashArt(jumpToArtNum));
   } else if (q) {
-    // Jump to first highlighted article
-    requestAnimationFrame(() => {
-      const first = body.querySelector('.article-block.highlighted');
-      if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    });
+    requestAnimationFrame(() => { if (modalHits.length) scrollToHit(0); });
   }
 
   // Update chapter pills on scroll
@@ -1449,7 +1431,7 @@ function openModal(law, highlightQ, jumpToArtNum) {
 // ── Chapter nav ──
 function scrollToChapter(ci) {
   const el = document.getElementById(`modal-ch-${ci}`);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (el) el.scrollIntoView({ behavior: smooth(), block: 'start' });
   document.querySelectorAll('.ch-pill').forEach((p,i) =>
     p.classList.toggle('active', i === ci));
 }
@@ -1468,69 +1450,34 @@ function updateActivePill(chapters) {
 // ══════════════════════════════
 // MODAL INTERNAL SEARCH
 // ══════════════════════════════
-function modalSearch() {
-  const q = document.getElementById('modalSearchInput').value.trim().toLowerCase();
-  const body = document.getElementById('modalBody');
-  modalHits = []; modalHitIdx = -1;
-
-  // Remove existing highlights not from card-search (rebuild from currentLaw)
-  if (!q) { clearModalSearch(); return; }
-
-  // Re-render body with new highlight
-  if (!currentLaw) return;
-  const cat = DB.categories.find(c => c.id === currentLaw.category);
+function renderModalBody(q) {
+  const law = currentLaw, body = document.getElementById('modalBody');
+  if (!law) return;
   let html = '';
-  if (currentLaw.summary) html += `<div class="law-summary-box">📋 ${esc(currentLaw.summary)}</div>`;
-  (currentLaw.chapters||[]).forEach((ch, ci) => {
-    html += `<div class="chapter-block" id="modal-ch-${ci}">`;
-    html += `<div class="chapter-title">${esc(ch.title)}</div>`;
+  if (law.summary) html += `<div class="law-summary-box">📋 ${esc(law.summary)}</div>`;
+  (law.chapters||[]).forEach((ch, ci) => {
+    html += `<div class="chapter-block" id="modal-ch-${ci}"><div class="chapter-title">${esc(ch.title)}</div>`;
     (ch.articles||[]).forEach((art, ai) => {
-      const artId = `modal-art-${ci}-${ai}`;
-      const isHit = art.content?.toLowerCase().includes(q) ||
-                    art.number?.toLowerCase().includes(q);
-      const contentHtml = isHit
-        ? linkifyXrefs(highlightKeyword(escNl(art.content), q), currentLaw)
-        : linkifyXrefs(escNl(art.content), currentLaw);
+      const isHit = q && (matches(art.content, q) || matches(art.number, q));
       html += `
-        <div class="article-block${isHit?' highlighted':''}" id="${artId}" data-art-num="${esc(art.number)}">
+        <div class="article-block${isHit?' highlighted':''}" id="modal-art-${ci}-${ai}" data-art-num="${esc(art.number)}" data-key="${esc(artKey(art.number))}">
           <div class="article-number">${esc(art.number)}</div>
-          <div class="article-content">${contentHtml}</div>
+          <div class="article-content">${renderContent(art.content, law, { q, nums: numHighlightOn })}</div>
         </div>`;
     });
     html += `</div>`;
   });
-  body.innerHTML = html;
-  body.onscroll = () => updateActivePill(currentLaw.chapters||[]);
-  applyAllHighlights(currentLaw);
+  body.innerHTML = html || '<div class="empty-state"><div class="empty-icon">📂</div><div class="empty-title">尚無條文內容</div></div>';
+  body.onscroll = () => updateActivePill(law.chapters||[]);
+  applyAllHighlights(law);
   applyFontSize();
-
-  // Collect hits
-  modalHits = Array.from(body.querySelectorAll('.article-block.highlighted'));
-  updateModalNavCount();
-  if (modalHits.length) { modalHitIdx = 0; scrollToHit(0); }
+  modalHits = q ? Array.from(body.querySelectorAll('.article-block.highlighted')) : [];
+  modalHitIdx = modalHits.length ? 0 : -1;
+  if (q) updateModalNavCount(); else document.getElementById('modalNavCount').textContent = '';
 }
-
-function clearModalSearch() {
-  modalHits = []; modalHitIdx = -1;
-  document.getElementById('modalNavCount').textContent = '';
-  if (!currentLaw) return;
-  const body = document.getElementById('modalBody');
-  let html = '';
-  if (currentLaw.summary) html += `<div class="law-summary-box">📋 ${esc(currentLaw.summary)}</div>`;
-  (currentLaw.chapters||[]).forEach((ch, ci) => {
-    html += `<div class="chapter-block" id="modal-ch-${ci}">`;
-    html += `<div class="chapter-title">${esc(ch.title)}</div>`;
-    (ch.articles||[]).forEach((art, ai) => {
-      html += `
-        <div class="article-block" id="modal-art-${ci}-${ai}" data-art-num="${esc(art.number)}">
-          <div class="article-number">${esc(art.number)}</div>
-          <div class="article-content">${escNl(art.content)}</div>
-        </div>`;
-    });
-    html += `</div>`;
-  });
-  body.innerHTML = html;
-  body.onscroll = () => updateActivePill(currentLaw.chapters||[]);
+function modalSearch() {
+  renderModalBody(document.getElementById('modalSearchInput').value.trim());
+  if (modalHits.length) scrollToHit(0);
 }
 
 function modalNavNext() {
@@ -1544,7 +1491,7 @@ function modalNavPrev() {
   scrollToHit(modalHitIdx);
 }
 function scrollToHit(i) {
-  modalHits[i]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  modalHits[i]?.scrollIntoView({ block: 'center', behavior: smooth() });
   updateModalNavCount();
 }
 function updateModalNavCount() {
@@ -1587,10 +1534,169 @@ document.addEventListener('keydown', e => {
 // UTILS
 // ══════════════════════════════
 function esc(s) {
-  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-function escNl(s) {
-  return esc(s).replace(/\n/g,'<br>');
+function showToast(icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastMsg').textContent  = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 5000);
+}
+
+// ══════════════════════════════
+// 條文內容呈現（段落、表格、關鍵字、交叉引用、數值）
+// ══════════════════════════════
+const CN_DIGIT = {零:0,'〇':0,'○':0,一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+function cnToNum(s) {
+  s = String(s).replace(/\s/g, '');
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  let total = 0, cur = 0;
+  for (const c of s) {
+    if (c === '千')      { total += (cur || 1) * 1000; cur = 0; }
+    else if (c === '百') { total += (cur || 1) * 100;  cur = 0; }
+    else if (c === '十') { total += (cur || 1) * 10;   cur = 0; }
+    else cur = CN_DIGIT[c] ?? 0;
+  }
+  return total + cur;
+}
+const RE_BOX = /[─│┌┐└┘├┤┬┴┼]/;
+function squeeze(s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }
+function matches(text, q) { return !!q && squeeze(text).includes(squeeze(q)); }
+function keywordRe(q) {
+  return new RegExp([...squeeze(q)].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'), 'gi');
+}
+// 條號 → 統一鍵值：「第 13-1 條」「第十三條之一」都是 13-1
+function artKey(num) {
+  const m = String(num).match(/第\s*([零一二三四五六七八九十百千\d\s]+?)(?:\s*[-－之]\s*([一二三四五六七八九十\d]+))?\s*條(?:\s*之\s*([一二三四五六七八九十\d]+))?/);
+  if (!m) return squeeze(num);
+  const sub = m[2] || m[3];
+  return cnToNum(m[1]) + (sub ? '-' + cnToNum(sub) : '');
+}
+function hasArt(law, key) { return !!law?.chapters?.some(c => c.articles?.some(a => artKey(a.number) === key)); }
+// 「本法」指哪一部：母法即自己；子法看第 1 條的授權依據
+function parentLaw(law) {
+  if (/(法|條例)$/.test(law.title)) return law;
+  const first = law.chapters?.[0]?.articles?.[0]?.content || '';
+  const m = first.match(/依(?:據)?([^，。（(\s]+?(?:法|條例))/);
+  return m ? DB.laws.find(l => l.title === m[1]) || null : null;
+}
+const RE_XREF = /第\s*[零一二三四五六七八九十百千\d]+(?:-\d+)?\s*條(?:之[一二三四五六七八九十\d]+)?/g;
+function findXrefs(line, law) {
+  const out = []; let prevEnd = -1, prevLaw = null, m;
+  RE_XREF.lastIndex = 0;
+  while ((m = RE_XREF.exec(line))) {
+    const before = line.slice(Math.max(0, m.index - 30), m.index).replace(/\s/g, '');
+    const between = prevEnd >= 0 ? line.slice(prevEnd, m.index) : null;
+    let target;
+    const named = before.match(/([^，。、；：（）及或與依]*?(?:法|條例|細則|標準|準則|辦法|規則))$/);
+    if (/(本細則|本標準|本準則|本辦法)$/.test(before)) target = law;
+    else if (/本法施行細則$/.test(before)) { const p = parentLaw(law); target = p && DB.laws.find(l => l.title === p.title + '施行細則'); }
+    else if (/本法$/.test(before)) target = parentLaw(law);
+    else if (named) target = DB.laws.find(l => named[1].endsWith(l.title)) || null;
+    else if (between !== null && /^[第零一二三四五六七八九十百\d項款目之但書及或、至與\s]*$/.test(between)) target = prevLaw;
+    else target = law;
+    const key = artKey(m[0]);
+    if (target && hasArt(target, key)) out.push({ s: m.index, e: m.index + m[0].length, law: target, key });
+    prevEnd = m.index + m[0].length; prevLaw = target;
+  }
+  return out;
+}
+const CN_N = '[零○〇一二三四五六七八九十百千萬]';
+const UNITS = 'mg\\/L|mg\\/m³|mg\\/kg|μg\\/m³|ng\\/m³|ppm|ppb|NTU|CFU\\s*[\\/／][^，。；）]{1,8}|MPN\\/100mL|dB\\(A\\)|dBA|dB|平方公尺|立方公尺|公尺|公里|公頃|公釐|公秉|公噸|公斤|公升|千伏|瓩|噸|分貝|毫克|km|ha|m³|m²|kg\\/hr|g\\/m²|°C|L\\/s|m\\/s|mm|cm|μm|Hz|kHz|％|%';
+const NUM_RE = new RegExp(`(?:百分之${CN_N}+(?:[．‧.]${CN_N}+)?|(?:\\d+(?:[.,]\\d+)*|${CN_N}+(?:\\s*[．‧.]\\s*${CN_N}+)?)\\s*(?:${UNITS}))`, 'g');
+
+function renderLine(line, law, o) {
+  const n = line.length, mark = new Uint8Array(n), num = new Uint8Array(n);
+  let m;
+  if (o.q) { const re = keywordRe(o.q); while ((m = re.exec(line))) { if (!m[0]) break; mark.fill(1, m.index, m.index + m[0].length); } }
+  if (o.nums) { NUM_RE.lastIndex = 0; while ((m = NUM_RE.exec(line))) num.fill(1, m.index, m.index + m[0].length); }
+  const refs = o.links === false ? [] : findXrefs(line, law);
+  let html = '', i = 0, r = 0;
+  const run = (a, b) => {
+    let h = '';
+    while (a < b) {
+      let j = a + 1;
+      while (j < b && mark[j] === mark[a] && num[j] === num[a]) j++;
+      let t = esc(line.slice(a, j));
+      if (mark[a]) t = `<mark>${t}</mark>`;
+      if (num[a])  t = `<span class="num-tag">${t}</span>`;
+      h += t; a = j;
+    }
+    return h;
+  };
+  while (i < n) {
+    const ref = refs[r];
+    if (!ref) { html += run(i, n); break; }
+    html += run(i, ref.s);
+    const other = ref.law !== law;
+    html += `<a class="art-xref${other ? ' ext' : ''}" role="button" tabindex="0" data-law="${ref.law.id}" data-key="${ref.key}" title="${other ? esc(ref.law.title) + '　' : ''}第 ${ref.key} 條">${run(ref.s, ref.e)}</a>`;
+    i = ref.e; r++;
+  }
+  return html;
+}
+
+// 官網以框線字元排版的表格 → 真正的表格
+function boxTable(lines, cell) {
+  const G = lines.map(l => {
+    const row = [];
+    for (const c of l) { const wide = c.codePointAt(0) > 0xFF; row.push(c); if (wide) row.push(RE_BOX.test(c) ? c : ''); }
+    return row;
+  });
+  const W = G[0].length;
+  if (G.some(r => r.length !== W)) return null;
+  const seen = G.map(r => r.map(c => RE_BOX.test(c)));
+  const cells = [];
+  for (let y = 0; y < G.length; y++) for (let x = 0; x < W; x++) {
+    if (seen[y][x]) continue;
+    let y0 = y, y1 = y, x0 = x, x1 = x; const st = [[y, x]]; seen[y][x] = true;
+    while (st.length) {
+      const [b, a] = st.pop();
+      y0 = Math.min(y0, b); y1 = Math.max(y1, b); x0 = Math.min(x0, a); x1 = Math.max(x1, a);
+      [[b+1,a],[b-1,a],[b,a+1],[b,a-1]].forEach(([p, q]) => { if (G[p] && q >= 0 && q < W && !seen[p][q]) { seen[p][q] = true; st.push([p, q]); } });
+    }
+    const txt = []; for (let r = y0; r <= y1; r++) { const t = G[r].slice(x0, x1 + 1).join('').replace(/[─│┌┐└┘├┤┬┴┼]/g, '').trim(); if (t) txt.push(t); }
+    cells.push({ y0, y1, x0, x1, txt });
+  }
+  const ys = [...new Set(cells.map(c => c.y0))].sort((a, b) => a - b), xs = [...new Set(cells.map(c => c.x0))].sort((a, b) => a - b);
+  const corner = cells.find(c => c.y0 === ys[0] && c.x0 === xs[0]);
+  let html = '<div class="tbl-wrap"><table class="law-table">';
+  ys.forEach((y, ri) => {
+    html += '<tr>';
+    cells.filter(c => c.y0 === y).sort((a, b) => a.x0 - b.x0).forEach(c => {
+      const rs = ys.filter(v => v >= c.y0 && v <= c.y1).length, cs = xs.filter(v => v >= c.x0 && v <= c.x1).length;
+      const head = y <= corner.y1 || c.x0 === xs[0];
+      const fix = t => t.replace(/([\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '$1');
+      const body = c === corner ? c.txt.map(t => cell(fix(t))).join('<br>') : cell(fix(c.txt.join('')));
+      html += `<${head ? 'th' : 'td'}${rs > 1 ? ` rowspan="${rs}"` : ''}${cs > 1 ? ` colspan="${cs}"` : ''}>${body}</${head ? 'th' : 'td'}>`;
+    });
+    html += '</tr>';
+  });
+  return html + '</table></div>';
+}
+function lineLevel(l) {
+  if (/^[一二三四五六七八九十]+、/.test(l)) return 1;
+  if (/^（[一二三四五六七八九十]+）/.test(l)) return 2;
+  if (/^\d{1,2}[.．]/.test(l)) return 3;
+  if (/^（\d+）/.test(l)) return 4;
+  return 0;
+}
+function renderContent(text, law, o = {}) {
+  const lines = String(text || '').split('\n');
+  let html = '', i = 0;
+  while (i < lines.length) {
+    if (RE_BOX.test(lines[i])) {
+      const block = [];
+      while (i < lines.length && RE_BOX.test(lines[i])) block.push(lines[i++]);
+      html += boxTable(block, t => renderLine(t, law, o)) || `<pre class="law-pre">${esc(block.join('\n'))}</pre>`;
+    } else {
+      const l = lines[i++];
+      const formula = /^(Leq|DNL|L)\S*\s*= /.test(l);
+      html += `<p class="lv${lineLevel(l)}${formula ? ' formula' : ''}">${formula ? esc(l) : renderLine(l, law, o)}</p>`;
+    }
+  }
+  return html;
 }
 
 // ══════════════════════════════
@@ -1639,30 +1745,29 @@ function renderDrawer() {
 // ══════════════════════════════
 // FEATURE 4: 條文交叉引用
 // ══════════════════════════════
-function linkifyXrefs(html, law) {
-  // 偵測「第X條」、「第X條之Y」等格式
-  const re = /(第\s*[零一二三四五六七八九十百千\d]+(?:[-之]\d+)?\s*條(?:之[零一二三四五六七八九十\d]+)?)/g;
-  return html.replace(re, (match) => {
-    const numClean = match.replace(/\s/g,'');
-    return `<span class="art-xref" onclick="jumpToArt('${numClean.replace(/'/g,"\\'")}',event)" title="跳至 ${numClean}">${match}</span>`;
-  });
+function flashArt(num) {
+  const el = document.querySelector(`#modalBody .article-block[data-key="${CSS.escape(artKey(num))}"]`);
+  if (!el) return;
+  el.scrollIntoView({ block:'center', behavior: smooth() });
+  el.classList.add('jump-target');
+  setTimeout(() => el.classList.remove('jump-target'), 2000);
 }
-function jumpToArt(artNum, e) {
-  e.stopPropagation();
-  const body = document.getElementById('modalBody');
-  // 找出最接近的條文
-  const all = body.querySelectorAll('.article-block');
-  let target = null;
-  all.forEach(el => {
-    const num = el.dataset.artNum || '';
-    if (num.replace(/\s/g,'') === artNum.replace(/\s/g,'')) target = el;
-  });
-  if (target) {
-    target.scrollIntoView({ block:'center', behavior:'smooth' });
-    target.classList.add('jump-target');
-    setTimeout(() => target.classList.remove('jump-target'), 1800);
-  }
+function smooth() {
+  return document.documentElement.hasAttribute('data-reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 }
+function followXref(a) {
+  const law = DB.laws.find(l => String(l.id) === a.dataset.law);
+  if (!law) return;
+  const num = `第 ${a.dataset.key} 條`;
+  if (law === currentLaw) flashArt(num); else openModal(law, '', num);
+}
+document.getElementById('modalBody').addEventListener('click', e => {
+  const a = e.target.closest('.art-xref');
+  if (a) followXref(a);
+});
+document.getElementById('modalBody').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList.contains('art-xref')) followXref(e.target);
+});
 
 // ══════════════════════════════
 // FEATURE 5: 法規更新時間軸
@@ -1677,10 +1782,10 @@ function renderTimeline(law) {
 
   // 合併 lastAmended 作為最新一筆（若無重複）
   let items = [...history];
-  if (law.lastAmended && !items.find(i => i.date === law.lastAmended)) {
+  if (law.lastAmended && !items.find(i => rocKey(i.date) === rocKey(law.lastAmended))) {
     items.unshift({ date: law.lastAmended, desc: '最新修正版本' });
   }
-  items = items.sort((a,b) => b.date.localeCompare(a.date));
+  items = items.sort((a,b) => rocKey(b.date) - rocKey(a.date));
 
   countEl.textContent = `${items.length} 筆`;
   list.innerHTML = items.map(item => `
