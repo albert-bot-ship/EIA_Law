@@ -24,7 +24,7 @@
     .paste-zone textarea:focus {
       border-color: var(--m-blue);
       border-style: solid;
-      box-shadow: 0 0 0 4px rgba(28,105,212,0.1);
+      box-shadow: 0 0 0 4px rgba(0,255,240,0.1);
     }
     .paste-zone textarea::placeholder { color: var(--m-grey); line-height: 2; }
 
@@ -112,7 +112,7 @@
       font-family:var(--font-display); font-size:13px; font-weight:700;
       color:var(--m-grey); flex-shrink:0; transition:all 0.2s;
     }
-    .step.active .step-num { background:var(--m-blue); border-color:var(--m-blue); color:#fff; box-shadow:0 0 12px rgba(28,105,212,0.5); }
+    .step.active .step-num { background:var(--m-blue); border-color:var(--m-blue); color:#fff; box-shadow:0 0 12px rgba(0,255,240,0.5); }
     .step.done   .step-num { background:rgba(28,212,80,0.15); border-color:#30E060; color:#30E060; }
     .step-label  { font-family:var(--font-display); font-size:12px; font-weight:600; color:var(--m-grey); letter-spacing:0.5px; }
     .step.active .step-label { color:var(--m-blue-lt); }
@@ -138,7 +138,7 @@
     .parse-hint code {
       font-family:var(--font-mono);
       color:var(--m-blue-lt);
-      background:rgba(28,105,212,0.1);
+      background:rgba(0,255,240,0.1);
       padding:1px 5px; border-radius:3px; font-size:11px;
     }
     .action-row { display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap; }
@@ -178,7 +178,7 @@
     .parse-mode-btn input[type="radio"] { display: none; }
     .parse-mode-btn:hover { border-color: var(--m-blue); color: var(--m-white); }
     .parse-mode-btn.active {
-      background: rgba(28,105,212,0.15);
+      background: rgba(0,255,240,0.15);
       border-color: var(--m-blue);
       color: var(--m-blue-lt);
     }
@@ -202,7 +202,7 @@
     .cat-list-table td { padding:10px 12px; border-bottom:1px solid var(--m-border); vertical-align:middle; font-size:13px; }
     .cat-list-table tr:last-child td { border-bottom:none; }
     .cat-list-table tr:hover td { background:var(--m-surface); }
-    .cat-list-table tr.editing td { background:rgba(28,105,212,0.06); }
+    .cat-list-table tr.editing td { background:rgba(0,255,240,0.06); }
 
     .cat-icon-cell { width:44px; text-align:center; }
     .cat-icon-preview {
@@ -260,8 +260,8 @@
       cursor: pointer; display:flex; align-items:center; justify-content:center;
       transition: all 0.15s;
     }
-    .emoji-btn:hover  { border-color:var(--m-blue); background:rgba(28,105,212,0.08); }
-    .emoji-btn.active { border-color:var(--m-blue-lt); background:rgba(28,105,212,0.18); }
+    .emoji-btn:hover  { border-color:var(--m-blue); background:rgba(0,255,240,0.08); }
+    .emoji-btn.active { border-color:var(--m-blue-lt); background:rgba(0,255,240,0.18); }
 
     .emoji-custom-row {
       display: flex; gap: 8px; align-items: center; margin-top: 8px;
@@ -283,7 +283,7 @@
       background: var(--m-surface);
     }
     .img-upload-zone:hover, .img-upload-zone.dragover {
-      border-color:var(--m-blue); background:rgba(28,105,212,0.05);
+      border-color:var(--m-blue); background:rgba(0,255,240,0.05);
     }
     .img-upload-zone input { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
     .img-upload-zone .uz-icon { font-size:24px; margin-bottom:4px; }
@@ -334,7 +334,7 @@
   <div class="m-stripe"></div>
   <div class="header-inner">
     <a href="index.html" class="logo">
-      <div class="logo-badge">M</div>
+      <div class="logo-badge">環</div>
       <div class="logo-text">
         <span class="logo-title">環評法律資料庫</span>
         <span class="logo-sub">EIA Legal Database</span>
@@ -363,7 +363,12 @@
           </div>
           <div class="theme-menu-item active" id="tmi-dark" onclick="setThemeMode('dark')">
             <span class="tmi-icon">🌙</span>
-            <div class="tmi-info"><div class="tmi-label">深色模式</div><div class="tmi-sub">BMW M Power 風格</div></div>
+            <div class="tmi-info"><div class="tmi-label">深色模式</div><div class="tmi-sub">賽博龐克霓虹</div></div>
+            <span class="tmi-check">✓</span>
+          </div>
+          <div class="theme-menu-item" id="tmi-motion" role="switch" onclick="toggleMotion()">
+            <span class="tmi-icon">⏸</span>
+            <div class="tmi-info"><div class="tmi-label">減少動畫</div><div class="tmi-sub">關閉抖動與閃爍</div></div>
             <span class="tmi-check">✓</span>
           </div>
         </div>
@@ -379,8 +384,19 @@
 
   <div class="admin-header-section">
     <div class="m-stripe-thin" style="margin-bottom:20px;"></div>
-    <h1 class="admin-page-title">一鍵<span>貼入法條</span></h1>
+    <h1 class="admin-page-title glitch">一鍵<span>貼入法條</span></h1>
     <p class="admin-page-sub">將整部法律全文複製後貼入，系統自動解析章節與條文，三步完成新增</p>
+  </div>
+
+  <div class="source-note bar" id="draftBar" style="display:none;">
+    <span id="draftMsg"></span>
+    <button class="btn btn-accent" onclick="downloadJSON()">⬇️ 下載 laws.json</button>
+    <button class="btn btn-danger" onclick="discardDraft()">捨棄修改</button>
+  </div>
+  <div class="source-note bar" id="oldBar" style="display:none;">
+    <span>這個瀏覽器裡留有一份舊版資料，目前已不使用。若裡面有你改過、還沒上傳的內容，請先下載備份。</span>
+    <button class="btn btn-secondary" onclick="downloadOld()">⬇️ 下載舊資料</button>
+    <button class="btn btn-danger" onclick="removeOld()">刪除</button>
   </div>
 
   <!-- ══════ 統計儀表板 ══════ -->
@@ -493,6 +509,7 @@
       <span class="form-card-title">🔍 解析結果預覽</span>
     </div>
     <div class="form-card-body">
+      <div class="source-note" id="parseWarn" style="display:none;"></div>
       <div class="parse-preview">
         <div class="preview-header">
           <span class="preview-title">解析結果</span>
@@ -583,7 +600,7 @@
         <div class="form-card-header" style="margin:0 -24px 14px;padding-left:24px;">
           <div class="m-stripe-vert"></div>
           <span class="form-card-title">📎 上傳附件</span>
-          <span style="margin-left:auto;font-size:11px;color:var(--m-grey);font-family:var(--font-mono);">PDF、Word、圖片等，單檔上限 8MB</span>
+          <span style="margin-left:auto;font-size:11px;color:var(--m-grey);font-family:var(--font-mono);">上傳的檔案只存在這台裝置；要讓同事看到請用連結</span>
         </div>
 
         <div class="upload-dropzone" id="dropzone"
@@ -597,6 +614,12 @@
         </div>
         <div class="upload-progress" id="uploadProgress">
           <div class="upload-progress-bar" id="uploadProgressBar"></div>
+        </div>
+
+        <div class="attach-url-row">
+          <input type="text" id="attUrlName" class="form-input" placeholder="附件名稱，例：附表一.pdf" />
+          <input type="text" id="attUrl" class="form-input" placeholder="附件網址，或網站資料夾內的路徑（例：files/附表一.pdf）" />
+          <button class="btn btn-secondary" onclick="addAttachUrl()">＋ 加入連結</button>
         </div>
 
         <div class="attach-list" id="attachList"></div>
@@ -614,7 +637,7 @@
       </div>
 
       <div class="action-row" style="border-top:1px solid var(--m-border);padding-top:20px;margin-top:20px;">
-        <button class="btn btn-primary" onclick="saveLaw()">💾 儲存至資料庫</button>
+        <button class="btn btn-accent" onclick="saveLaw()">💾 儲存至資料庫</button>
         <button class="btn btn-secondary" onclick="backToPreview()">← 回預覽</button>
       </div>
     </div>
@@ -626,8 +649,11 @@
       <div class="m-stripe-vert"></div>
       <span class="form-card-title" style="font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">📋 環評案件追蹤</span>
       <span id="caseCount" style="margin-left:auto;font-size:12px;color:var(--m-grey);font-family:var(--font-mono);">0 件</span>
-      <button class="btn btn-primary" style="padding:6px 14px;font-size:12px;" onclick="openCaseForm()">＋ 新增案件</button>
+      <button class="btn btn-accent" style="padding:6px 14px;font-size:12px;" onclick="openCaseForm()">＋ 新增案件</button>
+      <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px;" onclick="exportCases()">⬇️ 匯出案件</button>
+      <label class="btn btn-secondary" style="padding:6px 14px;font-size:12px;">📤 匯入案件<input type="file" accept=".json" hidden onchange="importCases(event)" /></label>
     </div>
+    <div class="hint-line">案件只存在這個瀏覽器，不會出現在 laws.json，同事也看不到。換裝置請用匯出／匯入。</div>
 
     <!-- Kanban 看板 -->
     <div style="padding:16px 20px 20px;">
@@ -917,6 +943,57 @@
 
 <script>
 // ══════════════════════════════
+// 資料來源：laws.json 為準；本機草稿只在尚未發布時使用
+// ══════════════════════════════
+async function loadSources() {
+  let server = null, draft = null;
+  try {
+    const res = await fetch('laws.json', { cache: 'no-cache' });
+    if (res.ok) server = await res.json();
+  } catch (_) {}
+  try { draft = JSON.parse(localStorage.getItem('eia-draft') || 'null'); } catch (_) {}
+  if (!draft?.db?.laws) draft = null;
+  if (!server) {
+    if (draft) return { db: draft.db, from: 'draft', draft };
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem('eia-db') || 'null'); } catch (_) {}
+    return { db: old?.laws ? old : { categories: [], laws: [] }, from: old?.laws ? 'legacy' : 'none', draft: null };
+  }
+  const sv = server.version || 0;
+  if (draft) {
+    const published = (draft.db.version || 0) === sv;
+    if (published && !draft.edited) return { db: server, from: 'server', draft: null, base: sv };
+    if (published || draft.base === sv) return { db: draft.db, from: 'draft', draft, base: sv };
+    return { db: server, from: 'server', draft, stale: true, base: sv };
+  }
+  return { db: server, from: 'server', draft: null, base: sv };
+}
+
+// ── 民國／西元日期 → 可比較的數字（1141128）──
+function rocKey(s) {
+  const m = String(s || '').match(/(\d{2,4})\s*[年\/\-.]\s*(\d{1,2})\s*[月\/\-.]\s*(\d{1,2})/);
+  if (!m) return 0;
+  let y = +m[1]; if (y > 1911) y -= 1911;
+  return y * 10000 + +m[2] * 100 + +m[3];
+}
+
+// ══════════════════════════════
+// 減少動畫設定
+// ══════════════════════════════
+function applyMotion() {
+  const off = localStorage.getItem('eia-reduce-motion') === '1';
+  document.documentElement.toggleAttribute('data-reduce-motion', off);
+  const el = document.getElementById('tmi-motion');
+  if (el) { el.classList.toggle('active', off); el.setAttribute('aria-checked', off); }
+}
+function toggleMotion() {
+  const off = localStorage.getItem('eia-reduce-motion') === '1';
+  localStorage.setItem('eia-reduce-motion', off ? '0' : '1');
+  applyMotion();
+}
+applyMotion();
+
+// ══════════════════════════════
 // THEME (同步 index.html 邏輯)
 // ══════════════════════════════
 const TAICHUNG_LAT = 24.1477, TAICHUNG_LNG = 120.6736;
@@ -978,17 +1055,17 @@ const FL_KNOWN = {
   'pollution':       'FL016247',
   'nature':          'FL016238',
 };
+let draftBase = 0, draftEdited = false;   // 草稿依據的 laws.json 版本、是否有未發布修改
 let editingId      = null;
 let pendingAttachments = []; // [{id, name, type, size, dataKey, data}]
 
 // ── Init ──
 async function init() {
-  try {
-    const res = await fetch('laws.json');
-    if (res.ok) DB = await res.json();
-  } catch(_) {}
-  const saved = localStorage.getItem('eia-db');
-  if (saved) { try { DB = JSON.parse(saved); } catch(_) {} }
+  loadCases();
+  const src = await loadSources();
+  DB = src.db; draftBase = src.base || 0;
+  draftEdited = src.from === 'draft' ? !!src.draft.edited : false;
+  handleOldDraft(src);
   // 預設類別清單（含新增項目）
   const DEFAULT_CATS = [
     { id:'eia-main',        name:'環境影響評估法',                           icon:'⚖️',  color:'blue'   },
@@ -1010,8 +1087,6 @@ async function init() {
       if (!existingIds.has(cat.id)) DB.categories.push(cat);
     });
   }
-  saveDB(); // 把更新後的類別同步回 localStorage
-
   // 格式正規化：補上所有類別缺少的 iconType / iconData 欄位
   normalizeCats();
 
@@ -1022,7 +1097,6 @@ async function init() {
       law.flCode = FL_KNOWN[law.category]; flUpdated = true;
     }
   });
-  if (flUpdated) saveDB();
 
   populateCatSelect();
   renderTable();
@@ -1030,6 +1104,7 @@ async function init() {
   initCaseTracker();
   initTlEditor([]);
   renderDashboard();
+  renderDraftBar();
 
   // 解析模式按鈕綁定
   document.querySelectorAll('.parse-mode-btn input').forEach(radio => {
@@ -1055,7 +1130,6 @@ function normalizeCats() {
     iconType: c.iconType || 'emoji',
     iconData: c.iconData || c.icon || '📁',
   }));
-  saveDB();
 }
 
 function populateCatSelect() {
@@ -1129,148 +1203,156 @@ function parseContent() {
   parsedChapters = chapters;
 
   // 自動填入標題
-  const detectedTitle = detectTitle(raw);
+  const detectedTitle = detectTitle(raw).text;
   if (detectedTitle && !document.getElementById('fTitle').value)
     document.getElementById('fTitle').value = detectedTitle;
 
   renderPreview(chapters);
+  const warn = checkParsed(chapters, mode), box = document.getElementById('parseWarn');
+  box.style.display = warn.length ? 'block' : 'none';
+  box.innerHTML = warn.length ? '⚠ 請確認以下項目：<br>' + warn.map(esc).join('<br>') : '';
   show('cardPreview'); setStep(2);
   document.getElementById('cardPreview').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
-// ── 標題偵測（共用）──
+// ── 解析工具 ──
+const CN_DIGIT = {零:0,'〇':0,'○':0,一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+function cnToNum(s) {
+  s = String(s).replace(/\s/g, '');
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  let total = 0, cur = 0;
+  for (const c of s) {
+    if (c === '千')      { total += (cur || 1) * 1000; cur = 0; }
+    else if (c === '百') { total += (cur || 1) * 100;  cur = 0; }
+    else if (c === '十') { total += (cur || 1) * 10;   cur = 0; }
+    else cur = CN_DIGIT[c] ?? 0;
+  }
+  return total + cur;
+}
+const RE_CHAPTER = /^第\s*[零一二三四五六七八九十百\d\s]+\s*章(?:\s+\S.*|[^\s，。；：、]{1,20})?$/;
+const RE_ARTICLE = /^第\s*([零一二三四五六七八九十百千\d][零一二三四五六七八九十百千\d\s]*)(?:\s*[-－之]\s*([一二三四五六七八九十\d]+))?\s*條(?:\s*之\s*([一二三四五六七八九十\d]+))?/;
+function isChapterLine(l) { return l.length <= 50 && RE_CHAPTER.test(l) && !/[，。；：]/.test(l); }
+// 條文標題：條號後須為行尾或空白，且條號遞增、數字寫法一致；避免把內文行首的「第三條至…」當成新條文
+function matchArticleHead(line, st) {
+  const m = RE_ARTICLE.exec(line);
+  if (!m) return null;
+  const main = cnToNum(m[1]), sub = m[2] || m[3] ? cnToNum(m[2] || m[3]) : 0;
+  const key  = main * 1000 + sub;
+  const style = /\d/.test(m[1]) ? 'num' : 'cn';
+  const rest = line.slice(m[0].length);
+  if (st.style && st.style !== style) return null;
+  if (key <= st.last) return null;
+  if (rest && !/^\s/.test(rest)) {
+    const next = !st.last ? main === 1 : (main === Math.floor(st.last / 1000) + 1 && !sub);
+    if (!next || /^[至、，。所規及或第附各款項之前但]/.test(rest)) return null;
+  }
+  st.style = style; st.last = key;
+  return { number: m[0].trim(), rest: rest.trim() };
+}
+function lineWidth(s) { let w = 0; for (const c of s) w += c.codePointAt(0) > 0xFF ? 2 : 1; return w; }
+const RE_BOX    = /[─│┌┐└┘├┤┬┴┼]/;
+const RE_MARKER = /^(?:[一二三四五六七八九十百]+、|（[一二三四五六七八九十\d]+）|\([一二三四五六七八九十\d]+\)|\d{1,2}[.．、](?!\d))/;
+// 合併官網的硬換行；分項、表格各自保留一行
+function joinWrapped(lines, maxW) {
+  const out = [];
+  let prevW = 0;
+  lines.forEach(raw => {
+    const line = raw.trim();
+    if (!line) return;
+    const prev = out[out.length - 1];
+    const w = lineWidth(raw.replace(/\s+$/, ''));
+    let join = false;
+    if (prev !== undefined && maxW && !RE_BOX.test(line) && !RE_BOX.test(prev)) {
+      const full = prevW >= maxW - 16, ended = /[。：；:;]$/.test(prev);
+      const marker = RE_MARKER.test(line);
+      join = /^[，。；：、）」]/.test(line) || /^但[^書]/.test(line) || (full && !ended && !marker);
+    }
+    if (join) {
+      const sp = /[A-Za-z]$/.test(prev) && /^[A-Za-z0-9]/.test(line) && prevW < maxW - 2 ? ' ' : '';
+      out[out.length - 1] = prev + sp + line;
+    } else out.push(line);
+    prevW = w;
+  });
+  return out.map(l => RE_BOX.test(l) ? l : l.replace(/ {2,}/g, ' ')).join('\n');
+}
+// 全文若有明顯超長的行，表示原文沒有硬換行，不做合併
+function wrapWidth(raw) {
+  const ws = raw.split(/\r?\n/).filter(l => !RE_BOX.test(l)).map(l => lineWidth(l.replace(/\s+$/, '')));
+  const max = Math.max(0, ...ws);
+  return max >= 50 && max <= 90 ? max : 0;
+}
+
+// ── 標題偵測：只看第一個章／條／項之前的內容，避免把第 1 條內文當成標題 ──
 function detectTitle(raw) {
-  const reChapter = /^第\s*[零一二三四五六七八九十百千]+\s*章/;
-  const reArticle = /^第\s*[零一二三四五六七八九十百千\d]+\s*條/;
-  const reChinese = /^[一二三四五六七八九十]+[、．.]/;
   const lines = raw.split(/\r?\n/);
   for (let i = 0; i < Math.min(lines.length, 6); i++) {
     const l = lines[i].trim();
-    if (l && !reChapter.test(l) && !reArticle.test(l) && !reChinese.test(l) && l.length < 40)
-      return l;
+    if (!l) continue;
+    if (isChapterLine(l) || RE_ARTICLE.test(l) || RE_MARKER.test(l)) return { text: '', index: -1 };
+    if (l.length < 60 && !/[。；，：]$/.test(l)) return { text: l.replace(/^(法規)?名稱\s*[：:]\s*/, ''), index: i };
+    return { text: '', index: -1 };
   }
-  return '';
+  return { text: '', index: -1 };
 }
+function fmtChapter(l) { return l.replace(/^第\s*([零一二三四五六七八九十百\d\s]+?)\s*章\s*/, (_, n) => `第${n.replace(/\s/g, '')}章 `).trim(); }
 
-// ════════════════════
+// 共用骨架：head(line) 回傳 {number, rest} 表示新條目
+function parseByHead(raw, head, orphan) {
+  const lines = raw.split(/\r?\n/), t = detectTitle(raw).index, maxW = wrapWidth(raw);
+  const chapters = []; let ch = null, art = null;
+  const flush = () => { if (art) { art.content = joinWrapped(art.content, maxW); ch.articles.push(art); art = null; } };
+  const ensure = () => { if (!ch) { ch = { title: '本文', articles: [] }; chapters.push(ch); } };
+  lines.forEach((rawLine, i) => {
+    const line = rawLine.trim();
+    if (!line || i === t) return;
+    if (isChapterLine(line)) { flush(); ch = { title: fmtChapter(line), articles: [] }; chapters.push(ch); return; }
+    const h = head(line);
+    if (h) { flush(); ensure(); art = { number: h.number, content: h.rest ? [h.rest] : [] }; return; }
+    if (art) art.content.push(rawLine);
+    else if (orphan) { ensure(); art = { number: '—', content: [rawLine] }; }
+  });
+  flush();
+  return chapters;
+}
 // 模式 A：法律條文（第X條）
-// ════════════════════
 function parseArticleMode(raw) {
-  const reChapter = /^第\s*[零一二三四五六七八九十百千]+\s*章\s*.{0,50}$/;
-  const reArticle = /^第\s*([零一二三四五六七八九十百千\d]+(?:[-之]\d+)?)\s*條/;
-  const titleLine  = detectTitle(raw);
-  const lines = raw.split(/\r?\n/);
-  const chapters = [];
-  let curChapter = null, curArticle = null;
-
-  const flushArt = () => {
-    if (curArticle && curChapter) {
-      curArticle.content = curArticle.content.join('\n').trim();
-      curChapter.articles.push(curArticle);
-      curArticle = null;
-    }
-  };
-  const flushCh = () => { flushArt(); if (curChapter) { chapters.push(curChapter); curChapter = null; } };
-  const ensureCh = () => { if (!curChapter) curChapter = { title:'本文', articles:[] }; };
-
-  lines.forEach(rawLine => {
-    const line = rawLine.trim();
-    if (!line || line === titleLine) return;
-    if (reChapter.test(line)) { flushCh(); curChapter = { title:line, articles:[] }; return; }
-    if (reArticle.test(line)) {
-      flushArt(); ensureCh();
-      const m = line.match(/^(第\s*[^\s條]+\s*條)/);
-      curArticle = { number: m ? m[1].trim() : line, content:[] };
-      const rest = line.replace(/^第\s*[^\s條]+\s*條\s*/,'').trim();
-      if (rest) curArticle.content.push(rest);
-      return;
-    }
-    if (curArticle) curArticle.content.push(line);
-    else if (curChapter?.articles.length)
-      curChapter.articles[curChapter.articles.length-1].content += '\n'+line;
-  });
-  flushCh();
-  return chapters;
+  const st = { last: 0, style: '' };
+  return parseByHead(raw, l => matchArticleHead(l, st), false);
 }
-
-// ════════════════════
-// 模式 B：條列式規範（一、二、（一）、1. 等）
-// ════════════════════
+// 模式 B：條列式規範（一、（一）1. 等）
 function parseListMode(raw) {
-  const reChapter = /^第\s*[零一二三四五六七八九十百千]+\s*章\s*.{0,50}$/;
-  // 匹配：一、 二、 （一） (1) 1. 1、 第一項 等
-  const reItem = /^(?:([一二三四五六七八九十百千\d]+)[、．.]|（([一二三四五六七八九十\d]+)）|\(([一二三四五六七八九十\d]+)\)|第([一二三四五六七八九十百千\d]+)[項款])/;
-  const titleLine = detectTitle(raw);
-  const lines = raw.split(/\r?\n/);
-  const chapters = [];
-  let curChapter = null, curItem = null;
-
-  const flushItem = () => {
-    if (curItem && curChapter) {
-      curItem.content = curItem.content.join('\n').trim();
-      curChapter.articles.push(curItem);
-      curItem = null;
-    }
-  };
-  const flushCh = () => { flushItem(); if (curChapter) { chapters.push(curChapter); curChapter = null; } };
-  const ensureCh = () => { if (!curChapter) curChapter = { title:'本文', articles:[] }; };
-
-  lines.forEach(rawLine => {
-    const line = rawLine.trim();
-    if (!line || line === titleLine) return;
-    if (reChapter.test(line)) { flushCh(); curChapter = { title:line, articles:[] }; return; }
-
-    const m = reItem.exec(line);
-    if (m) {
-      flushItem(); ensureCh();
-      // 取得編號
-      const num = m[1] || m[2] || m[3] || m[4];
-      const prefix = m[0]; // 完整前綴如「一、」
-      curItem = {
-        number: prefix.trim(),
-        content: [line.slice(prefix.length).trim()].filter(Boolean)
-      };
-      return;
-    }
-
-    // 不匹配條列 → 附加到當前項目
-    if (curItem) curItem.content.push(line);
-    else { ensureCh(); curChapter.articles.push({ number:'—', content:[line] }); }
+  const re = /^(?:[一二三四五六七八九十百千\d]+[、．.](?!\d)|（[一二三四五六七八九十\d]+）|\([一二三四五六七八九十\d]+\)|第[一二三四五六七八九十百千\d]+[項款](?=\s|$))/;
+  return parseByHead(raw, l => { const m = re.exec(l); return m && { number: m[0].trim(), rest: l.slice(m[0].length).trim() }; }, true);
+}
+// 模式 C：段落式（空行分段）
+function parseParaMode(raw) {
+  const lines = raw.split(/\r?\n/), t = detectTitle(raw).index, maxW = wrapWidth(raw);
+  if (t >= 0) lines[t] = '';
+  const chapters = []; let ch = null, idx = 0;
+  lines.join('\n').split(/\n\s*\n/).forEach(block => {
+    let ls = block.split('\n').filter(l => l.trim());
+    if (!ls.length) return;
+    if (isChapterLine(ls[0].trim())) { ch = { title: fmtChapter(ls[0].trim()), articles: [] }; chapters.push(ch); ls = ls.slice(1); }
+    if (!ls.length) return;
+    if (!ch) { ch = { title: '本文', articles: [] }; chapters.push(ch); }
+    ch.articles.push({ number: `段落 ${++idx}`, content: joinWrapped(ls, maxW) });
   });
-  flushCh();
   return chapters;
 }
-
-// ════════════════════
-// 模式 C：段落式（空行分段）
-// ════════════════════
-function parseParaMode(raw) {
-  const reChapter = /^第\s*[零一二三四五六七八九十百千]+\s*章\s*.{0,50}$/;
-  const titleLine  = detectTitle(raw);
-  // 以一個以上的空行切分段落
-  const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-  const chapters = [];
-  let curChapter = null;
-
-  const ensureCh = () => { if (!curChapter) { curChapter = { title:'本文', articles:[] }; } };
-
-  let idx = 0;
-  blocks.forEach(block => {
-    const firstLine = block.split('\n')[0].trim();
-    if (firstLine === titleLine) return; // 跳過標題行
-    if (reChapter.test(firstLine)) {
-      if (curChapter) chapters.push(curChapter);
-      curChapter = { title:firstLine, articles:[] };
-      // 章標題後若同一 block 有內容，保留
-      const rest = block.split('\n').slice(1).join('\n').trim();
-      if (rest) { ensureCh(); curChapter.articles.push({ number:`段落 ${++idx}`, content:rest }); }
-      return;
-    }
-    ensureCh();
-    curChapter.articles.push({ number:`段落 ${++idx}`, content:block });
-  });
-  if (curChapter) chapters.push(curChapter);
-  return chapters;
+// 解析後的提醒：空白條文、條號跳號
+function checkParsed(chapters, mode) {
+  const warn = [], arts = chapters.flatMap(c => c.articles);
+  arts.filter(a => !a.content).forEach(a => warn.push(`${a.number} 沒有內容`));
+  if (mode === 'article') {
+    let prev = 0;
+    arts.forEach(a => {
+      const m = RE_ARTICLE.exec(a.number); if (!m) return;
+      const n = cnToNum(m[1]);
+      if (n > prev + 1) warn.push(prev ? `第 ${prev} 條之後直接跳到第 ${n} 條` : `從第 ${n} 條開始，前面沒有條文`);
+      prev = n;
+    });
+  }
+  return warn;
 }
 
 function renderPreview(chapters) {
@@ -1320,7 +1402,7 @@ const FILE_ICONS = {
   ppt:'📋', pptx:'📋', jpg:'🖼️', jpeg:'🖼️', png:'🖼️',
   gif:'🖼️', webp:'🖼️', zip:'🗜️', txt:'📃', csv:'📊',
 };
-const MAX_SIZE = 8 * 1024 * 1024; // 8 MB
+const MAX_SIZE = 3 * 1024 * 1024; // 3 MB（瀏覽器儲存空間約 5MB，轉存後會再變大）
 
 function fileIcon(name) {
   const ext = name.split('.').pop().toLowerCase();
@@ -1359,7 +1441,7 @@ function processFiles(files) {
 
   files.forEach(file => {
     if (file.size > MAX_SIZE) {
-      showToast('⚠️', `「${file.name}」超過 8MB 限制，已跳過`, true);
+      showToast('⚠️', `「${file.name}」超過 3MB，請改用附件連結`, true);
       done++;
       if (done === files.length) { setTimeout(() => progress.style.display='none', 600); }
       return;
@@ -1387,6 +1469,15 @@ function processFiles(files) {
   });
 }
 
+function addAttachUrl() {
+  const name = document.getElementById('attUrlName').value.trim(), url = document.getElementById('attUrl').value.trim();
+  if (!name || !url) { showToast('⚠️','請填寫附件名稱與網址',true); return; }
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(url) && !/^https?:/i.test(url)) { showToast('⚠️','網址只接受 http、https 或網站內的路徑',true); return; }
+  pendingAttachments.push({ id: Date.now() + Math.random(), name, type: '', size: 0, dataKey: null, url });
+  document.getElementById('attUrlName').value = document.getElementById('attUrl').value = '';
+  renderAttachList();
+}
+
 function renderAttachList() {
   const list = document.getElementById('attachList');
   if (!pendingAttachments.length) { list.innerHTML = ''; return; }
@@ -1398,9 +1489,9 @@ function renderAttachList() {
       <span class="attach-type-icon">${fileIcon(a.name)}</span>
       <div class="attach-info">
         <div class="attach-name" title="${esc(a.name)}">${esc(a.name)}</div>
-        <div class="attach-meta">${formatSize(a.size)} · ${a.type}</div>
+        <div class="attach-meta">${a.url ? esc(a.url) : formatSize(a.size) + ' · ' + esc(a.type)}</div>
       </div>
-      <span class="attach-status ok">✓ 已載入</span>
+      ${a.url ? '<span class="attach-status ok">🔗 連結</span>' : a.data ? '<span class="attach-status warn">僅此裝置</span>' : '<span class="attach-status warn">檔案在其他裝置</span>'}
       <button class="attach-del" onclick="removeAttach(${i})" title="移除">🗑</button>`;
     list.appendChild(item);
   });
@@ -1415,16 +1506,9 @@ function removeAttach(i) {
 function loadExistingAttachments(law) {
   pendingAttachments = [];
   (law.attachments || []).forEach(meta => {
-    try {
-      const data = localStorage.getItem(meta.dataKey);
-      if (data) {
-        pendingAttachments.push({
-          id: meta.id, name: meta.name,
-          type: meta.type, size: meta.size,
-          dataKey: meta.dataKey, data
-        });
-      }
-    } catch(_) {}
+    let data = null;
+    try { if (meta.dataKey) data = localStorage.getItem(meta.dataKey); } catch(_) {}
+    pendingAttachments.push({ ...meta, data });   // 檔案不在這台裝置時仍保留紀錄
   });
   renderAttachList();
 }
@@ -1465,7 +1549,7 @@ function saveLaw() {
   let attachFailed = false;
   pendingAttachments.forEach(a => {
     let dataKey = a.dataKey;
-    if (!dataKey) {
+    if (!dataKey && !a.url) {
       dataKey = `eia-file-${lawId}-${a.id}`;
       try {
         localStorage.setItem(dataKey, a.data);
@@ -1475,7 +1559,7 @@ function saveLaw() {
         return;
       }
     }
-    attachmentsMeta.push({ id: a.id, name: a.name, type: a.type, size: a.size, dataKey });
+    attachmentsMeta.push({ id: a.id, name: a.name, type: a.type, size: a.size, ...(dataKey ? { dataKey } : {}), ...(a.url ? { url: a.url } : {}) });
   });
 
   const law = {
@@ -1584,6 +1668,8 @@ function renderTable() {
       statusHtml = `<span class="fl-badge up-to-date" title="檢查於 ${status.checkedAt||''}">✓ 最新</span>`;
     } else if (status.result === 'outdated') {
       statusHtml = `<span class="fl-badge outdated" title="政府最新：${status.govDate||''}">⚠ 有更新</span>`;
+    } else if (status.result === 'verified') {
+      statusHtml = `<span class="fl-badge up-to-date" title="人工核對官網日期">✓ ${esc(status.checkedAt||'')} 核對</span>`;
     } else if (status.result === 'cors-blocked') {
       statusHtml = `<span class="fl-badge checking" title="CORS 限制，請手動確認">⚡ 需手動</span>`;
     } else if (status.result === 'error') {
@@ -1606,7 +1692,8 @@ function renderTable() {
       <td class="td-count" style="min-width:100px;">
         <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
           ${statusHtml}
-          ${flCode ? `<button class="fl-check-btn" id="chkbtn-${law.id}" onclick="checkOneLaw(${law.id})" title="${flCode}">🔄 檢查</button>` : ''}
+          ${flCode ? `<button class="fl-check-btn" id="chkbtn-${law.id}" onclick="checkOneLaw(${law.id})" title="${esc(flCode)}">🔄 檢查</button>` : ''}
+          ${flCode && status.result !== 'verified' && status.result !== 'up-to-date' ? `<button class="fl-check-btn" onclick="markVerified(${law.id})" title="已到官網確認修正日期相同">✓ 已核對</button>` : ''}
         </div>
       </td>
       <td class="td-actions">
@@ -1644,14 +1731,14 @@ function resetAll() {
 // ══════════════════════════════
 
 const COLOR_OPTIONS = [
-  { id:'blue',   hex:'#1C69D4', label:'藍色' },
-  { id:'red',    hex:'#CC1226', label:'紅色' },
-  { id:'purple', hex:'#7B1FA2', label:'紫色' },
-  { id:'green',  hex:'#1B8A4C', label:'綠色' },
-  { id:'orange', hex:'#C45C00', label:'橙色' },
-  { id:'teal',   hex:'#0A7C6E', label:'青色' },
-  { id:'brown',  hex:'#7B4F2E', label:'棕色' },
-  { id:'pink',   hex:'#C2185B', label:'粉色' },
+  { id:'blue',   hex:'#4D8DFF', label:'藍色' },
+  { id:'red',    hex:'#FF3D81', label:'紅色' },
+  { id:'purple', hex:'#B45CFF', label:'紫色' },
+  { id:'green',  hex:'#39FF88', label:'綠色' },
+  { id:'orange', hex:'#FF9A3D', label:'橙色' },
+  { id:'teal',   hex:'#00FFF0', label:'青色' },
+  { id:'brown',  hex:'#C98A5A', label:'棕色' },
+  { id:'pink',   hex:'#FF2BD6', label:'粉色' },
 ];
 
 const EMOJI_PRESETS = [
@@ -1683,18 +1770,52 @@ const KANBAN_COLS = [
   { ids:[7],      label:'否決',     color:'var(--m-red-lt)'    },
 ];
 let currentCaseId = null;
+let CASES = [];   // 案件資料獨立存放，不會寫進 laws.json
+
+function loadCases() {
+  try { CASES = JSON.parse(localStorage.getItem('eia-cases') || '[]') || []; } catch (_) { CASES = []; }
+  // 舊版把案件存在 eia-db 裡，第一次開啟時搬過來
+  try {
+    const old = JSON.parse(localStorage.getItem('eia-db') || 'null');
+    if (old?.cases?.length) {
+      const ids = new Set(CASES.map(c => c.id));
+      CASES = CASES.concat(old.cases.filter(c => !ids.has(c.id)));
+      if (saveCases()) { delete old.cases; localStorage.setItem('eia-db', JSON.stringify(old)); }
+    }
+  } catch (_) {}
+}
+function saveCases() {
+  try { localStorage.setItem('eia-cases', JSON.stringify(CASES)); return true; }
+  catch (_) { showToast('❌','案件儲存失敗：瀏覽器空間不足，請先匯出案件備份',true); return false; }
+}
+function exportCases() {
+  saveFile(JSON.stringify(CASES, null, 2), 'cases-backup.json');
+  showToast('⬇️','已匯出案件備份。這個檔案請勿上傳到公開網站');
+}
+function importCases(e) {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  f.text().then(t => {
+    const list = JSON.parse(t);
+    if (!Array.isArray(list) || list.some(c => !c?.id || !c.name)) throw 0;
+    if (!confirm(`匯入 ${list.length} 件？相同案件會以匯入的內容更新，其他案件保留。`)) return;
+    const map = new Map(CASES.map(c => [c.id, c]));
+    list.forEach(c => map.set(c.id, c));
+    CASES = [...map.values()]; saveCases(); renderKanban();
+    showToast('✅','案件已匯入');
+  }).catch(() => showToast('⚠️','這不是案件備份檔',true));
+}
 
 function initCaseTracker() {
-  if (!DB.cases) DB.cases = [];
   renderKanban();
 }
 
 function renderKanban() {
   const board = document.getElementById('kanbanBoard');
-  document.getElementById('caseCount').textContent = (DB.cases||[]).length + ' 件';
+  document.getElementById('caseCount').textContent = (CASES||[]).length + ' 件';
   board.innerHTML = '';
   KANBAN_COLS.forEach(col => {
-    const cases = (DB.cases||[]).filter(c => col.ids.includes(c.stageId));
+    const cases = (CASES||[]).filter(c => col.ids.includes(c.stageId));
     const div = document.createElement('div');
     div.className = 'kanban-col';
     div.innerHTML = `
@@ -1714,7 +1835,7 @@ function renderKanban() {
 
 function openCaseForm(caseId=null) {
   currentCaseId = caseId;
-  const c = caseId ? DB.cases.find(c=>c.id===caseId) : null;
+  const c = caseId ? CASES.find(c=>c.id===caseId) : null;
   document.getElementById('caseFormTitle').textContent = c ? '✏️ 編輯案件' : '➕ 新增案件';
   document.getElementById('cfName').value      = c?.name||'';
   document.getElementById('cfType').value      = c?.type||'工廠/工業區';
@@ -1742,14 +1863,14 @@ function saveCase() {
   const stageId = parseInt(document.getElementById('cfStage').value);
   const now = new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'});
   if (currentCaseId) {
-    const idx = DB.cases.findIndex(c=>c.id===currentCaseId);
+    const idx = CASES.findIndex(c=>c.id===currentCaseId);
     if (idx>=0) {
-      const old = DB.cases[idx];
+      const old = CASES[idx];
       if (old.stageId !== stageId) {
         old.records = old.records||[];
         old.records.push({date:now,stageId,note:'階段更新'});
       }
-      DB.cases[idx] = {...old,name,stageId,type:document.getElementById('cfType').value,
+      CASES[idx] = {...old,name,stageId,type:document.getElementById('cfType').value,
         developer:document.getElementById('cfDeveloper').value.trim(),
         location:document.getElementById('cfLocation').value.trim(),
         date:document.getElementById('cfDate').value.trim(),
@@ -1758,7 +1879,7 @@ function saveCase() {
     }
     showToast('✅',`「${name}」已更新`);
   } else {
-    DB.cases.push({id:Date.now(),name,stageId,
+    CASES.push({id:Date.now(),name,stageId,
       type:document.getElementById('cfType').value,
       developer:document.getElementById('cfDeveloper').value.trim(),
       location:document.getElementById('cfLocation').value.trim(),
@@ -1768,19 +1889,19 @@ function saveCase() {
       records:[{date:now,stageId,note:'案件建立'}]});
     showToast('✅',`「${name}」已新增`);
   }
-  saveDB(); renderKanban(); closeCaseFormDirect();
+  saveCases(); renderKanban(); closeCaseFormDirect();
 }
 
 function deleteCurrentCase() {
-  const c = DB.cases.find(c=>c.id===currentCaseId);
+  const c = CASES.find(c=>c.id===currentCaseId);
   if (!c||!confirm(`確定要刪除「${c.name}」？`)) return;
-  DB.cases = DB.cases.filter(c=>c.id!==currentCaseId);
-  saveDB(); renderKanban(); closeCaseFormDirect();
+  CASES = CASES.filter(c=>c.id!==currentCaseId);
+  saveCases(); renderKanban(); closeCaseFormDirect();
   showToast('🗑','案件已刪除');
 }
 
 function openCaseDetail(caseId) {
-  const c = DB.cases.find(c=>c.id===caseId);
+  const c = CASES.find(c=>c.id===caseId);
   if (!c) return;
   currentCaseId = caseId;
   const stage = STAGES[c.stageId];
@@ -1828,12 +1949,12 @@ function addCaseRecord() {
   const stageId=parseInt(document.getElementById('cdNewStage').value);
   const note=document.getElementById('cdNewNote').value.trim();
   if (!date){showToast('⚠️','請填寫日期',true);return;}
-  const idx=DB.cases.findIndex(c=>c.id===currentCaseId);
+  const idx=CASES.findIndex(c=>c.id===currentCaseId);
   if (idx<0) return;
-  DB.cases[idx].records=DB.cases[idx].records||[];
-  DB.cases[idx].records.push({date,stageId,note});
-  DB.cases[idx].stageId=stageId;
-  saveDB();
+  CASES[idx].records=CASES[idx].records||[];
+  CASES[idx].records.push({date,stageId,note});
+  CASES[idx].stageId=stageId;
+  saveCases();
   document.getElementById('cdNewDate').value='';
   document.getElementById('cdNewNote').value='';
   showToast('✅','進度紀錄已新增');
@@ -2040,7 +2161,7 @@ function editCat(id) {
   // ── 視覺：讓右側表單閃一下藍框 ──
   const formCard = document.getElementById('catFormTitle').closest('.form-card');
   formCard.style.transition = 'box-shadow 0.2s';
-  formCard.style.boxShadow  = '0 0 0 2px var(--m-blue), 0 0 20px rgba(28,105,212,0.3)';
+  formCard.style.boxShadow  = '0 0 0 2px var(--m-blue), 0 0 20px rgba(0,255,240,0.3)';
   setTimeout(() => formCard.style.boxShadow = '', 1800);
 
   // ── 捲動到右側表單（手機版為單欄，需捲動） ──
@@ -2174,11 +2295,12 @@ async function checkOneLaw(lawId) {
   const btn = document.getElementById(`chkbtn-${lawId}`);
   if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
 
+  const prevStatus = law.updateStatus;
   law.updateStatus = { checking: true };
   renderTable();
 
   const result = await fetchFlStatus(law.flCode, law.lastAmended);
-  law.updateStatus = { ...result, checkedAt: new Date().toLocaleString('zh-TW') };
+  law.updateStatus = keepVerified(prevStatus, result) || { ...result, checkedAt: new Date().toLocaleString('zh-TW') };
   saveDB();
   renderTable();
 
@@ -2192,6 +2314,18 @@ async function checkOneLaw(lawId) {
   }
 }
 
+// 自動檢查連不上時，保留先前的人工核對紀錄
+function keepVerified(prev, result) {
+  return prev?.result === 'verified' && !['outdated','up-to-date'].includes(result.result) ? prev : null;
+}
+// 人工核對後標記
+function markVerified(lawId) {
+  const law = DB.laws.find(l => l.id === lawId);
+  if (!law) return;
+  law.updateStatus = { result: 'verified', checkedAt: new Date().toLocaleDateString('zh-TW') };
+  saveDB(); renderTable();
+}
+
 // 全部檢查
 async function checkAllLaws() {
   const toCheck = DB.laws.filter(l => l.flCode);
@@ -2203,16 +2337,18 @@ async function checkAllLaws() {
   btn.disabled = true;
   btn.textContent = `⏳ 檢查中 (0/${toCheck.length})`;
 
-  let outdated = 0;
+  let outdated = 0, latest = 0;
   for (let i = 0; i < toCheck.length; i++) {
     const law = toCheck[i];
     btn.textContent = `⏳ 檢查中 (${i+1}/${toCheck.length})`;
+    const prevStatus = law.updateStatus;
     law.updateStatus = { checking: true };
     renderTable();
 
     const result = await fetchFlStatus(law.flCode, law.lastAmended);
-    law.updateStatus = { ...result, checkedAt: new Date().toLocaleString('zh-TW') };
+    law.updateStatus = keepVerified(prevStatus, result) || { ...result, checkedAt: new Date().toLocaleString('zh-TW') };
     if (result.result === 'outdated') outdated++;
+    if (result.result === 'up-to-date') latest++;
 
     // 避免太快請求被擋
     await new Promise(r => setTimeout(r, 800));
@@ -2224,9 +2360,11 @@ async function checkAllLaws() {
   btn.textContent = '🔄 全部檢查更新';
 
   if (outdated > 0) {
-    showToast('🔴', `檢查完成：${outdated} 部法規有新版本！`, true);
+    showToast('🔴', `檢查完成：${outdated} 部有新版本，${toCheck.length - outdated - latest} 部無法自動確認`, true);
   } else {
-    showToast('✅', `全部 ${toCheck.length} 部法規均為最新版本`);
+    const manual = toCheck.length - latest;
+    if (manual) showToast('⚠️', `${latest} 部確認為最新，${manual} 部無法自動確認。請點 🔗 開啟官網核對日期，再按「✓ 已核對」`, true);
+    else showToast('✅', `全部 ${toCheck.length} 部法規均為最新版本`);
   }
 }
 
@@ -2251,6 +2389,7 @@ async function fetchFlStatus(codeOrUrl, storedDate) {
 
     // 嘗試從環境部頁面抓修正日期
     const datePatterns = [
+      /修正日期[\s\S]{0,80}?(\d{2,3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/,
       /最新異動日期[^：]*：\s*(\d{4}-\d{2}-\d{2})/,
       /修正日期[^：]*：([^<]{6,20})/,
       /(\d{3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/,
@@ -2269,9 +2408,9 @@ async function fetchFlStatus(codeOrUrl, storedDate) {
       }
     }
 
-    if (!govDate) return { result: 'cors-blocked', msg: '頁面已取得但無法解析日期' };
+    if (!rocKey(govDate)) return { result: 'cors-blocked', msg: '頁面已取得但無法解析日期' };
 
-    const isOutdated = storedDate && govDate && govDate !== storedDate;
+    const isOutdated = rocKey(storedDate) && rocKey(govDate) && rocKey(govDate) !== rocKey(storedDate);
     return { result: isOutdated ? 'outdated' : 'up-to-date', govDate };
 
   } catch (e) {
@@ -2298,7 +2437,7 @@ function renderDashboard() {
   laws.forEach(l => {
     (l.chapters||[]).forEach(ch => { totalChs++; totalArts += ch.articles?.length||0; });
     totalFiles += l.attachments?.length||0;
-    if (l.lastAmended && l.lastAmended > latestDate) { latestDate=l.lastAmended; latestName=l.title; }
+    if (rocKey(l.lastAmended) > rocKey(latestDate)) { latestDate=l.lastAmended; latestName=l.title; }
   });
   document.getElementById('dashLaws').textContent    = laws.length;
   document.getElementById('dashLawsSub').textContent = `${cats.length} 個類別`;
@@ -2343,34 +2482,68 @@ function collectTlItems() {
     const desc = document.getElementById(`tl-desc-${idx}`)?.value.trim();
     if (date) items.push({ date, desc: desc||'修正' });
   });
-  return items.sort((a,b) => b.date.localeCompare(a.date));
+  return items.sort((a,b) => rocKey(b.date) - rocKey(a.date));
 }
 
 // ══════════════════════════════
 // Storage / Export
 // ══════════════════════════════
-function saveDB() {
+function saveDB(edited = true) {
   try {
-    const json = JSON.stringify(DB);
-    localStorage.setItem('eia-db', json);
+    if (edited) draftEdited = true;
+    localStorage.setItem('eia-draft', JSON.stringify({ base: draftBase, edited: draftEdited, db: DB }));
+    renderDraftBar();
     return true;
   } catch(e) {
-    // localStorage 滿了或被封鎖
     showToast('❌', '儲存失敗：瀏覽器空間不足，請先下載 laws.json 備份再清理附件', true);
-    // 自動彈出下載備份
     setTimeout(() => {
-      if (confirm('localStorage 空間不足，是否立即下載 laws.json 備份？')) downloadJSON();
+      if (confirm('瀏覽器空間不足，是否立即下載 laws.json 備份？')) downloadJSON();
     }, 500);
     return false;
   }
 }
-
+function saveFile(text, name) {
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([text], {type:'application/json'})), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 function downloadJSON() {
-  const blob = new Blob([JSON.stringify(DB,null,2)], {type:'application/json'});
-  Object.assign(document.createElement('a'), {
-    href: URL.createObjectURL(blob), download:'laws.json'
-  }).click();
-  showToast('⬇️','已下載 laws.json');
+  const { version, cases, ...rest } = DB;   // 案件資料一律不輸出
+  delete DB.cases;
+  DB.version = Date.now();
+  saveFile(JSON.stringify({ version: DB.version, ...rest }, null, 2), 'laws.json');
+  draftEdited = false; saveDB(false);
+  showToast('⬇️','已下載 laws.json，上傳到網站後同事就會看到新版');
+}
+// 草稿提示列
+function renderDraftBar() {
+  const bar = document.getElementById('draftBar'), has = !!localStorage.getItem('eia-draft');
+  bar.style.display = has ? 'flex' : 'none';
+  document.getElementById('draftMsg').textContent = draftEdited
+    ? '有尚未發布的修改，目前只有這個瀏覽器看得到。請下載 laws.json 並上傳到網站。'
+    : '已下載 laws.json，等待上傳到網站。上傳後重新整理，這列提示就會消失。';
+}
+function discardDraft() {
+  if (!confirm('確定捨棄這個瀏覽器裡的修改，改用網站上的 laws.json？')) return;
+  localStorage.removeItem('eia-draft'); location.reload();
+}
+// 舊版草稿或已被新版取代的草稿：不自動刪除，讓使用者決定
+function handleOldDraft(src) {
+  if (src.from === 'server' && !src.stale) localStorage.removeItem('eia-draft');
+  if (src.stale) {
+    if (src.draft.edited) { try {
+      const prev = localStorage.getItem('eia-db');
+      if (prev) saveFile(prev, 'laws-old-draft.json');   // 已有一份舊資料時先下載備份再覆蓋
+      localStorage.setItem('eia-db', JSON.stringify(src.draft.db)); localStorage.removeItem('eia-draft'); } catch (_) {} }
+    else localStorage.removeItem('eia-draft');
+  }
+  document.getElementById('oldBar').style.display = src.from !== 'legacy' && localStorage.getItem('eia-db') ? 'flex' : 'none';
+}
+function downloadOld() { saveFile(localStorage.getItem('eia-db') || '{}', 'laws-old-draft.json'); }
+function removeOld() {
+  if (!confirm('確定刪除這份舊資料？建議先下載備份。')) return;
+  localStorage.removeItem('eia-db'); document.getElementById('oldBar').style.display = 'none';
 }
 function toggleImport() {
   const el = document.getElementById('importArea');
@@ -2380,7 +2553,8 @@ function importJSON() {
   try {
     const p = JSON.parse(document.getElementById('importText').value.trim());
     if (!p.categories||!p.laws) throw 0;
-    DB = p; saveDB(); populateCatSelect(); renderTable();
+    delete p.cases; p.version = DB.version || 0;
+    DB = p; normalizeCats(); saveDB(); populateCatSelect(); renderCatTable(); renderTable();
     document.getElementById('importText').value = '';
     document.getElementById('importArea').style.display = 'none';
     showToast('✅','匯入成功');
@@ -2399,7 +2573,7 @@ function showToast(icon, msg, isError=false) {
 }
 
 function esc(s) {
-  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 init();
