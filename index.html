@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>環評法律資料庫 | EIA Legal Database</title>
+  <meta name="theme-color" content="#01070B" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* ── Search Results Panel ── */
@@ -16,8 +17,8 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(680px, calc(100vw - 48px));
-      background: var(--m-card);
-      border: 1px solid var(--m-blue);
+      background: var(--e-card);
+      border: 1px solid var(--e-blue);
       border-radius: var(--radius-lg);
       box-shadow: 0 20px 60px rgba(0,0,0,0.5);
       z-index: 500;
@@ -33,23 +34,23 @@
     }
     .srp-header {
       padding: 10px 16px;
-      background: var(--m-surface);
-      border-bottom: 1px solid var(--m-border);
+      background: var(--e-surface);
+      border-bottom: 1px solid var(--e-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
       font-family: var(--font-mono);
-      color: var(--m-grey);
+      color: var(--e-grey);
       flex-shrink: 0;
     }
-    .srp-header strong { color: var(--m-blue-lt); }
+    .srp-header strong { color: var(--e-blue-lt); }
     .srp-close {
-      background: none; border: none; color: var(--m-grey);
+      background: none; border: none; color: var(--e-grey);
       cursor: pointer; font-size: 14px; padding: 2px 6px;
       border-radius: 4px; transition: color 0.15s;
     }
-    .srp-close:hover { color: var(--m-white); }
+    .srp-close:hover { color: var(--e-white); }
     .srp-list {
       overflow-y: auto;
       flex: 1;
@@ -58,9 +59,9 @@
     .srp-list::-webkit-scrollbar { width: 5px; }
     .srp-list::-webkit-scrollbar-track { background: transparent; }
     .srp-list::-webkit-scrollbar-thumb {
-      background: var(--m-border); border-radius: 3px;
+      background: var(--e-border); border-radius: 3px;
     }
-    .srp-law-group { border-bottom: 1px solid var(--m-border); }
+    .srp-law-group { border-bottom: 1px solid var(--e-border); }
     .srp-law-group:last-child { border-bottom: none; }
     .srp-law-title {
       padding: 8px 16px 6px;
@@ -70,9 +71,9 @@
       font-family: var(--font-display);
       font-size: 12px;
       font-weight: 700;
-      color: var(--m-grey);
+      color: var(--e-grey);
       letter-spacing: 0.5px;
-      background: var(--m-surface);
+      background: var(--e-surface);
       position: sticky;
       top: 0;
       z-index: 1;
@@ -81,26 +82,26 @@
     .srp-article-hit {
       padding: 10px 16px 10px 36px;
       cursor: pointer;
-      border-top: 1px solid var(--m-border);
+      border-top: 1px solid var(--e-border);
       transition: background 0.15s;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .srp-article-hit:hover { background: rgba(0,255,240,0.12); }
+    .srp-article-hit:hover { background: color-mix(in srgb, var(--ac2) 12%, transparent); }
     .srp-art-num {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--m-blue-lt);
+      color: var(--e-blue-lt);
     }
     .srp-art-snippet {
       font-size: 12px;
-      color: var(--m-grey-lt);
+      color: var(--e-grey-lt);
       line-height: 1.6;
       /* 移除 line-clamp，改為完整顯示，依靠容器滾動 */
     }
     .srp-art-snippet mark {
-      background: rgba(252,238,10,0.22);
+      background: color-mix(in srgb, var(--tx-warning) 22%, transparent);
       color: var(--mark-tx);
       border-radius: 2px;
       padding: 0 2px;
@@ -109,29 +110,29 @@
     .srp-no-result {
       padding: 28px;
       text-align: center;
-      color: var(--m-grey);
+      color: var(--e-grey);
       font-size: 13px;
     }
     .srp-no-result span { font-size: 28px; display: block; margin-bottom: 8px; }
 
     /* ── Keyword highlight in modal ── */
     .article-content mark {
-      background: rgba(252,238,10,0.22);
+      background: color-mix(in srgb, var(--tx-warning) 22%, transparent);
       color: var(--mark-tx);
       border-radius: 2px;
       padding: 0 2px;
     }
     .article-block.highlighted {
-      border-color: var(--m-blue);
-      background: rgba(0,255,240,0.08);
-      box-shadow: 0 0 0 2px rgba(0,255,240,0.2);
+      border-color: var(--e-blue);
+      background: color-mix(in srgb, var(--ac2) 8%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ac2) 20%, transparent);
     }
 
     /* ── Jump anchor pulse animation ── */
     @keyframes pulse-border {
-      0%   { box-shadow: 0 0 0 0   rgba(0,255,240,0.7); }
-      50%  { box-shadow: 0 0 0 8px rgba(0,255,240,0); }
-      100% { box-shadow: 0 0 0 0   rgba(0,255,240,0); }
+      0%   { box-shadow: 0 0 0 0   color-mix(in srgb, var(--ac2) 70%, transparent); }
+      50%  { box-shadow: 0 0 0 8px color-mix(in srgb, var(--ac2) 0%, transparent); }
+      100% { box-shadow: 0 0 0 0   color-mix(in srgb, var(--ac2) 0%, transparent); }
     }
     .article-block.jump-target {
       animation: pulse-border 0.9s ease 2;
@@ -143,39 +144,39 @@
       align-items: center;
       gap: 6px;
       padding: 6px 14px;
-      border-bottom: 1px solid var(--m-border);
-      background: var(--m-surface);
+      border-bottom: 1px solid var(--e-border);
+      background: var(--e-surface);
     }
     .modal-search-input {
       flex: 1;
-      background: var(--m-black);
-      border: 1px solid var(--m-border);
+      background: var(--e-black);
+      border: 1px solid var(--e-border);
       border-radius: var(--radius);
       padding: 5px 10px;
-      color: var(--m-white);
+      color: var(--e-white);
       font-family: var(--font-body);
       font-size: 13px;
       outline: none;
       transition: border-color 0.2s;
     }
-    .modal-search-input:focus { border-color: var(--m-blue); }
-    .modal-search-input::placeholder { color: var(--m-grey); }
+    .modal-search-input:focus { border-color: var(--e-blue); }
+    .modal-search-input::placeholder { color: var(--e-grey); }
     .modal-nav-btn {
-      background: var(--m-surface);
-      border: 1px solid var(--m-border);
+      background: var(--e-surface);
+      border: 1px solid var(--e-border);
       border-radius: var(--radius);
-      color: var(--m-grey-lt);
+      color: var(--e-grey-lt);
       padding: 4px 10px;
       font-size: 12px;
       cursor: pointer;
       transition: all 0.15s;
       white-space: nowrap;
     }
-    .modal-nav-btn:hover { border-color: var(--m-blue); color: var(--m-blue-lt); }
+    .modal-nav-btn:hover { border-color: var(--e-blue); color: var(--e-blue-lt); }
     .modal-nav-count {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--m-grey);
+      color: var(--e-grey);
       white-space: nowrap;
       min-width: 52px;
       text-align: center;
@@ -187,16 +188,16 @@
       gap: 5px;
       padding: 6px 14px;
       overflow-x: auto;
-      border-bottom: 1px solid var(--m-border);
-      background: var(--m-surface);
+      border-bottom: 1px solid var(--e-border);
+      background: var(--e-surface);
       flex-shrink: 0;
     }
     .chapter-nav::-webkit-scrollbar { height: 3px; }
     .ch-pill {
-      background: var(--m-border);
+      background: var(--e-border);
       border: 1px solid transparent;
       border-radius: 20px;
-      color: var(--m-grey);
+      color: var(--e-grey);
       font-size: 10px;
       font-family: var(--font-display);
       font-weight: 600;
@@ -206,13 +207,13 @@
       transition: all 0.15s;
       flex-shrink: 0;
     }
-    .ch-pill:hover  { background: var(--m-surface); color: var(--m-white); border-color: var(--m-border); }
-    .ch-pill.active { background: rgba(0,255,240,0.15); border-color: var(--m-blue); color: var(--m-blue-lt); }
+    .ch-pill:hover  { background: var(--e-surface); color: var(--e-white); border-color: var(--e-border); }
+    .ch-pill.active { background: color-mix(in srgb, var(--ac2) 15%, transparent); border-color: var(--e-blue); color: var(--e-blue-lt); }
 
     /* ── Search mode banner in content area ── */
     .search-mode-banner {
-      background: rgba(0,255,240,0.08);
-      border: 1px solid rgba(0,255,240,0.25);
+      background: color-mix(in srgb, var(--ac2) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ac2) 25%, transparent);
       border-radius: var(--radius);
       padding: 10px 16px;
       margin-bottom: 14px;
@@ -220,30 +221,30 @@
       align-items: center;
       gap: 10px;
       font-size: 13px;
-      color: var(--m-grey-lt);
+      color: var(--e-grey-lt);
     }
-    .search-mode-banner strong { color: var(--m-blue-lt); }
+    .search-mode-banner strong { color: var(--e-blue-lt); }
     .search-clear-btn {
       margin-left: auto;
       background: none;
-      border: 1px solid var(--m-border);
+      border: 1px solid var(--e-border);
       border-radius: var(--radius);
-      color: var(--m-grey);
+      color: var(--e-grey);
       font-size: 12px;
       padding: 4px 10px;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .search-clear-btn:hover { border-color: var(--m-red); color: var(--m-red-lt); }
+    .search-clear-btn:hover { border-color: var(--e-red); color: var(--e-red-lt); }
 
     /* ── Article hit count badge on card ── */
     .hit-badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(0,255,240,0.15);
-      border: 1px solid rgba(0,255,240,0.4);
-      color: var(--m-blue-lt);
+      background: color-mix(in srgb, var(--ac2) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ac2) 40%, transparent);
+      color: var(--e-blue-lt);
       font-size: 10px;
       font-family: var(--font-mono);
       padding: 2px 8px;
@@ -253,6 +254,105 @@
   </style>
 </head>
 <body>
+<script>
+// ══ 主題：放在內容之前，避免先閃出別的顏色 ══
+const THEME_PREFIX = 'eia_';
+const THEMES = {
+  auto:  {icon:'🌗', name:'自動'},
+  light: {icon:'☀️', name:'淺色',    bar:'#E0E4F0'},
+  dark:  {icon:'🌙', name:'深色',    bar:'#07070F'},
+  oled:  {icon:'⬛', name:'OLED',    bar:'#07070F'},
+  luxury:{icon:'✨', name:'奢華',    bar:'#120D12'},
+  hud:   {icon:'🛰️', name:'HUD',     bar:'#01070B'},
+  cyber: {icon:'⚡', name:'賽博龐克', bar:'#07030D'},
+  glass: {icon:'💠', name:'玻璃面板', bar:'#060A16'}
+};
+const ACCENTS = {
+  blue:['M 藍','#0057B8','#6F2CA7'], green:['綠','#00897B','#00695C'], gold:['金','#C07A00','#E65100'],
+  pink:['粉','#AD1457','#6A1B9A'], cyber:['青紫','#00B4D8','#7B2FBE'], coral:['珊瑚','#FF6B6B','#FF8E53'],
+  lavender:['薰衣草','#9B59B6','#C39BD3'], glacier:['冰川','#74B9FF','#A8D8EA'],
+  charcoal:['炭灰','#636e72','#b2bec3'], jadegold:['翡翠金','#1a6b4a','#C8A000']
+};
+const themeStore = {
+  get(k, d){ try { return localStorage.getItem(THEME_PREFIX + k) || d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(THEME_PREFIX + k, v); } catch(e){} }
+};
+// 第一次開啟預設 HUD；舊版的「深色」就是賽博龐克，沿用原本的畫面
+const OLD_THEME = { dark:'cyber', light:'light', auto:'auto' };
+let oldTheme = null; try { oldTheme = localStorage.getItem('eia-theme'); } catch(e){}
+let themeMode = themeStore.get('theme', OLD_THEME[oldTheme] || 'hud');
+if (!THEMES[themeMode]) themeMode = 'hud';
+let themeAccent = themeStore.get('accent', 'blue');
+if (!ACCENTS[themeAccent]) themeAccent = 'blue';
+
+// 日出日落（台中 24.15N, 120.67E，UTC+8）；換地點改這三個數字
+function getSunTimes(date){
+  const lat = 24.15, lng = 120.67, tz = 8, rad = Math.PI/180;
+  const N = Math.floor((date - new Date(date.getFullYear(),0,0)) / 86400000);
+  const B = (360/365) * (N-81) * rad;
+  const ET = 9.87*Math.sin(2*B) - 7.53*Math.cos(B) - 1.5*Math.sin(B);
+  const dec = 23.45 * Math.sin(B) * rad;
+  const ha = Math.acos(-Math.tan(lat*rad) * Math.tan(dec)) / rad;
+  const noon = 12 - ET/60 - (lng - tz*15)/15;
+  return {sunrise: noon - ha/15, sunset: noon + ha/15};
+}
+function resolveTheme(){
+  if (themeMode !== 'auto') return themeMode;
+  const now = new Date(), h = now.getHours() + now.getMinutes()/60;
+  const {sunrise, sunset} = getSunTimes(now);
+  return (h >= sunrise && h < sunset) ? 'light' : 'dark';
+}
+function applyTheme(){
+  let still = false; try { still = localStorage.getItem('eia-reduce-motion') === '1'; } catch(e){}
+  document.documentElement.toggleAttribute('data-reduce-motion', still);
+  const t = resolveTheme(), cl = document.body.classList;
+  const before = document.body.className;
+  Object.keys(THEMES).forEach(k => cl.remove(k + '-theme'));
+  if (t !== 'dark') cl.add(t + '-theme');           // 深色＝預設，不加 class
+  Object.keys(ACCENTS).forEach(k => cl.remove('accent-' + k));
+  cl.add('accent-' + themeAccent);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[t].bar);
+  if (t === 'luxury') loadLuxFonts();
+  // Canvas 圖表不會自動換色：監聽此事件重畫
+  if (document.body.className !== before) document.dispatchEvent(new CustomEvent('themechange', {detail:{theme:t}}));
+}
+// 奢華主題字型：用到才載入
+function loadLuxFonts(){
+  if (document.getElementById('luxFonts')) return;
+  const l = document.createElement('link');
+  l.id = 'luxFonts'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,500&family=Noto+Serif+TC:wght@400;700;900&display=swap';
+  document.head.appendChild(l);
+}
+function setThemeMode(m){ if (!THEMES[m]) return; themeMode = m; themeStore.set('theme', m); applyTheme(); renderThemeMenu(); }
+function setAccent(a){ if (!ACCENTS[a]) return; themeAccent = a; themeStore.set('accent', a); applyTheme(); renderThemeMenu(); }
+function renderThemeMenu(){
+  const m = document.getElementById('themeModes'), a = document.getElementById('themeAccents'), b = document.getElementById('themeBtn');
+  if (b) b.innerHTML = `<span class="theme-icon">${THEMES[themeMode].icon}</span><span>${THEMES[themeMode].name}</span>`;
+  if (m) m.innerHTML = Object.entries(THEMES).map(([k,t]) =>
+    `<button type="button" class="${k===themeMode?'on':''}" aria-pressed="${k===themeMode}" onclick="setThemeMode('${k}')"><span>${t.icon}</span>${t.name}</button>`).join('');
+  if (a) {
+    a.innerHTML = Object.entries(ACCENTS).map(([k,[n,c1,c2]]) =>
+      `<button type="button" class="${k===themeAccent?'on':''}" aria-pressed="${k===themeAccent}" onclick="setAccent('${k}')"><i style="background:linear-gradient(135deg,${c1},${c2})"></i>${n}</button>`).join('');
+    const usable = ['light','dark','oled'].includes(resolveTheme());
+    a.classList.toggle('off', !usable);
+    document.getElementById('accentHint').textContent = usable ? '主題色' : '主題色（只在自動、淺色、深色、OLED 有效）';
+  }
+  if (typeof updateSunBar === 'function') updateSunBar();
+}
+function toggleThemeMenu(){ document.getElementById('themeMenu').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  const w = document.getElementById('themeWrap');
+  if (w && !e.composedPath().includes(w)) document.getElementById('themeMenu').classList.remove('open');
+});
+
+applyTheme();
+document.addEventListener('DOMContentLoaded', renderThemeMenu);
+// 自動模式：每 5 分鐘、以及切回畫面時重新判斷
+setInterval(() => { if (themeMode === 'auto') applyTheme(); }, 300000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && themeMode === 'auto') applyTheme(); });
+</script>
+
 
 <!-- ══ HEADER ══ -->
 <header class="site-header">
@@ -276,30 +376,9 @@
         </button>
         <div class="theme-menu" id="themeMenu">
           <div class="theme-menu-header">顯示主題</div>
-          <div class="theme-menu-item" id="tmi-auto" onclick="setThemeMode('auto')">
-            <span class="tmi-icon">🌤</span>
-            <div class="tmi-info">
-              <div class="tmi-label">自動（台中日照）</div>
-              <div class="tmi-sub" id="tmiAutoSub">依日出日落自動切換</div>
-            </div>
-            <span class="tmi-check">✓</span>
-          </div>
-          <div class="theme-menu-item" id="tmi-light" onclick="setThemeMode('light')">
-            <span class="tmi-icon">☀️</span>
-            <div class="tmi-info">
-              <div class="tmi-label">淡色模式</div>
-              <div class="tmi-sub">白底深字</div>
-            </div>
-            <span class="tmi-check">✓</span>
-          </div>
-          <div class="theme-menu-item active" id="tmi-dark" onclick="setThemeMode('dark')">
-            <span class="tmi-icon">🌙</span>
-            <div class="tmi-info">
-              <div class="tmi-label">深色模式</div>
-              <div class="tmi-sub">賽博龐克霓虹</div>
-            </div>
-            <span class="tmi-check">✓</span>
-          </div>
+          <div class="theme-pane"><div class="theme-modes" id="themeModes"></div></div>
+          <div class="theme-label" id="accentHint">主題色</div>
+          <div class="theme-pane"><div class="theme-accents" id="themeAccents"></div></div>
           <div class="theme-menu-item" id="tmi-motion" role="switch" onclick="toggleMotion()">
             <span class="tmi-icon">⏸</span>
             <div class="tmi-info">
@@ -322,7 +401,7 @@
     <span class="sun-bar-item">🌇 <span id="sunSet">—</span></span>
     <span class="sun-bar-sep">|</span>
     <div class="sun-progress"><div class="sun-progress-fill" id="sunFill" style="width:0%"></div></div>
-    <span class="sun-bar-item" id="sunStatus" style="color:var(--m-grey-lt);"></span>
+    <span class="sun-bar-item" id="sunStatus" style="color:var(--e-grey-lt);"></span>
   </div>
 </header>
 
@@ -408,7 +487,7 @@
     <div class="chapter-nav" id="chapterNav"></div>
 
     <!-- 工具列：螢光筆 + 字型大小 + 列印 -->
-    <div style="display:flex;align-items:center;gap:6px;padding:5px 14px;border-bottom:1px solid var(--m-border);background:var(--m-surface);flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:6px;padding:5px 14px;border-bottom:1px solid var(--e-border);background:var(--e-surface);flex-wrap:wrap;">
       <!-- 螢光筆 -->
       <div class="hl-toolbar">
         <span class="hl-toolbar-label">螢光筆</span>
@@ -451,7 +530,7 @@
       <div class="modal-attach-title" onclick="toggleAttachSection()" style="cursor:pointer;user-select:none;">
         📎 附件下載
         <span id="attachToggleArrow" style="font-size:11px;margin-left:6px;transition:transform 0.2s;display:inline-block;">›</span>
-        <span id="attachCount" style="font-size:11px;color:var(--m-grey);margin-left:4px;font-family:var(--font-mono);font-weight:400;"></span>
+        <span id="attachCount" style="font-size:11px;color:var(--e-grey);margin-left:4px;font-family:var(--font-mono);font-weight:400;"></span>
       </div>
       <div id="modalAttachBody" style="display:none;">
         <div class="modal-attach-grid" id="modalAttachGrid"></div>
@@ -463,7 +542,7 @@
       <div class="timeline-toggle" id="tlToggle" onclick="toggleTimeline()">
         <span>📅 修正歷程</span>
         <span class="tl-arrow">›</span>
-        <span id="tlCount" style="font-size:11px;color:var(--m-grey);margin-left:4px;font-family:var(--font-mono);font-weight:400;"></span>
+        <span id="tlCount" style="font-size:11px;color:var(--e-grey);margin-left:4px;font-family:var(--font-mono);font-weight:400;"></span>
       </div>
       <div class="timeline-body" id="tlBody">
         <div class="timeline-list" id="tlList"></div>
@@ -477,7 +556,7 @@
   <div class="pdf-preview-toolbar">
     <span class="pdf-preview-title" id="previewTitle"></span>
     <button class="modal-nav-btn" onclick="downloadPreviewFile()">⬇️ 下載</button>
-    <button class="modal-nav-btn" onclick="closePreviewDirect()" style="border-color:var(--m-red);color:var(--m-red-lt);">✕ 關閉</button>
+    <button class="modal-nav-btn" onclick="closePreviewDirect()" >✕ 關閉</button>
   </div>
   <iframe class="pdf-preview-frame"  id="previewFrame"    style="display:none;"></iframe>
   <img    class="img-preview-frame"  id="previewImg"      style="display:none;" alt="預覽" />
@@ -557,144 +636,23 @@ function toggleMotion() {
 applyMotion();
 
 // ══════════════════════════════
-// THEME & SUN (台中日照)
+// 自動主題的日照資訊條（台中，直接計算、不需連網）
 // ══════════════════════════════
-
-// 台中座標
-const TAICHUNG_LAT = 24.1477;
-const TAICHUNG_LNG = 120.6736;
-
-let themeMode    = localStorage.getItem('eia-theme') || 'dark'; // auto | light | dark
-let sunriseMin   = 360;  // 預設 06:00（分鐘）
-let sunsetMin    = 1080; // 預設 18:00（分鐘）
-let sunCheckTimer = null;
-
-// ── 套用主題 ──
-function applyTheme(mode) {
-  const now    = new Date();
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-  const isDark = mode === 'dark' || (mode === 'auto' && (nowMin < sunriseMin || nowMin >= sunsetMin));
-
-  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-
-  if (mode === 'auto') {
-    document.getElementById('themeBtn').innerHTML =
-      `<span class="theme-icon">${isDark ? '🌙' : '☀️'}</span>` +
-      `<span class="theme-auto-dot"></span>` +
-      `<span>自動</span>`;
-  } else {
-    document.getElementById('themeBtn').innerHTML =
-      `<span class="theme-icon">${mode === 'dark' ? '🌙' : '☀️'}</span>` +
-      `<span>${mode === 'dark' ? '深色' : '淡色'}</span>`;
-  }
-
-  ['auto','light','dark'].forEach(m => {
-    const el = document.getElementById('tmi-' + m);
-    if (el) el.classList.toggle('active', m === mode);
-  });
+function updateSunBar() {
+  const bar = document.getElementById('sunBar'), on = themeMode === 'auto';
+  bar.style.display = on ? 'flex' : 'none';
+  if (!on) return;
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60, { sunrise, sunset } = getSunTimes(now);
+  const fmt = v => { const m = Math.round(v * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  const left = v => { const m = Math.round(v * 60); return `${Math.floor(m / 60)}h${m % 60}m`; };
+  document.getElementById('sunRise').textContent = fmt(sunrise);
+  document.getElementById('sunSet').textContent  = fmt(sunset);
+  document.getElementById('sunFill').style.width = Math.max(0, Math.min(100, (h - sunrise) / (sunset - sunrise) * 100)) + '%';
+  document.getElementById('sunStatus').textContent = h < sunrise ? `距日出 ${left(sunrise - h)}` : h >= sunset ? '夜間' : `距日落 ${left(sunset - h)}`;
 }
+updateSunBar();
+setInterval(updateSunBar, 60000);
 
-// ── 設定模式 ──
-function setThemeMode(mode) {
-  themeMode = mode;
-  localStorage.setItem('eia-theme', mode);
-  applyTheme(mode);
-  closeThemeMenu();
-  if (mode === 'auto') {
-    fetchSunTimes();
-    document.getElementById('sunBar').style.display = 'flex';
-  } else {
-    document.getElementById('sunBar').style.display = 'none';
-  }
-}
-
-// ── 選單開關 ──
-function toggleThemeMenu() {
-  document.getElementById('themeMenu').classList.toggle('open');
-}
-function closeThemeMenu() {
-  document.getElementById('themeMenu').classList.remove('open');
-}
-document.addEventListener('click', e => {
-  const wrap = document.getElementById('themeWrap');
-  if (wrap && !wrap.contains(e.target)) closeThemeMenu();
-});
-
-// ── 取得台中日出日落（Open-Meteo，免費無 key）──
-async function fetchSunTimes() {
-  try {
-    const today = new Date().toISOString().slice(0,10);
-    const url   = `https://api.open-meteo.com/v1/forecast?latitude=${TAICHUNG_LAT}&longitude=${TAICHUNG_LNG}&daily=sunrise,sunset&timezone=Asia%2FTaipei&start_date=${today}&end_date=${today}`;
-    const res   = await fetch(url);
-    const data  = await res.json();
-
-    const riseStr = data.daily.sunrise[0]; // "2024-05-08T05:25"
-    const setStr  = data.daily.sunset[0];  // "2024-05-08T18:42"
-
-    const riseDate = new Date(riseStr);
-    const setDate  = new Date(setStr);
-    sunriseMin = riseDate.getHours() * 60 + riseDate.getMinutes();
-    sunsetMin  = setDate.getHours()  * 60 + setDate.getMinutes();
-
-    const fmt = d => d.toLocaleTimeString('zh-TW', { hour:'2-digit', minute:'2-digit', hour12: false });
-    document.getElementById('sunRise').textContent = fmt(riseDate);
-    document.getElementById('sunSet').textContent  = fmt(setDate);
-
-    updateSunProgress();
-    // 每分鐘更新進度條
-    clearInterval(sunCheckTimer);
-    sunCheckTimer = setInterval(() => {
-      updateSunProgress();
-      if (themeMode === 'auto') applyTheme('auto');
-    }, 60000);
-
-    // 更新選單副標題
-    const sub = document.getElementById('tmiAutoSub');
-    if (sub) sub.textContent = `日出 ${fmt(riseDate)} · 日落 ${fmt(setDate)}`;
-
-    // 若目前是 auto 模式，重新套用主題
-    if (themeMode === 'auto') applyTheme('auto');
-
-  } catch(e) {
-    // API 失敗：用預設時間靜默降級
-    console.warn('Sun API failed, using defaults');
-  }
-}
-
-// ── 更新進度條 ──
-function updateSunProgress() {
-  const now    = new Date();
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-  const fill   = document.getElementById('sunFill');
-  const status = document.getElementById('sunStatus');
-  if (!fill) return;
-
-  if (nowMin < sunriseMin) {
-    fill.style.width = '0%';
-    const diff = sunriseMin - nowMin;
-    status.textContent = `距日出 ${Math.floor(diff/60)}h${diff%60}m`;
-  } else if (nowMin >= sunsetMin) {
-    fill.style.width = '100%';
-    status.textContent = '夜間';
-  } else {
-    const pct = ((nowMin - sunriseMin) / (sunsetMin - sunriseMin) * 100).toFixed(1);
-    fill.style.width = pct + '%';
-    const remain = sunsetMin - nowMin;
-    status.textContent = `距日落 ${Math.floor(remain/60)}h${remain%60}m`;
-  }
-}
-
-// ── 初始化主題 ──
-function initTheme() {
-  applyTheme(themeMode);
-  if (themeMode === 'auto') {
-    fetchSunTimes();
-    document.getElementById('sunBar').style.display = 'flex';
-  }
-}
-
-// ══════════════════════════════
-// ══════════════════════════════
 let DB = { categories: [], laws: [] };
 let currentCategory = 'all';
 let searchQuery     = '';
@@ -972,7 +930,7 @@ function buildSrp() {
     });
     if (g.arts.length > 6) {
       const more = document.createElement('div');
-      more.style.cssText = 'padding:6px 16px 8px 36px;font-size:11px;color:var(--m-grey);font-family:var(--font-mono);';
+      more.style.cssText = 'padding:6px 16px 8px 36px;font-size:11px;color:var(--e-grey);font-family:var(--font-mono);';
       more.textContent = `…還有 ${g.arts.length - 6} 條，點擊法規卡片查看全部`;
       group.appendChild(more);
     }
@@ -1808,7 +1766,6 @@ function toggleTimeline() {
 
 // ══════════════════════════════
 // ══════════════════════════════
-initTheme();
 loadData();
 </script>
 </body>
